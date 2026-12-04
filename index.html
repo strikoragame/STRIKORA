@@ -723,6 +723,28 @@ html,body{overflow-x:hidden;max-width:100vw}
 .fxov.ufc.spfull .u3w .ub{animation:spgl 1s infinite alternate}
 @keyframes spgl{from{box-shadow:0 0 0 0 #ffd23f00}to{box-shadow:0 0 18px 4px #ffd23fcc}}
 .fxov.ufc.spfull .u3w .ub::before{content:"MANTÉN";position:absolute;top:-17px;left:50%;transform:translateX(-50%);font:900 8px/1 system-ui,sans-serif;color:#1a1200;background:#ffd23f;padding:2px 5px;border-radius:5px;pointer-events:none;letter-spacing:.04em}
+/* v46: combate estilo móvil por gestos */
+.fxov.ufc.ug2{position:absolute;inset:0;padding:0}
+.fxov.ug2 .gz{position:absolute;inset:0;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;z-index:1}
+.fxov.ug2 .abw{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.fxov.ug2 .abm{width:52px;height:7px;border-radius:4px;background:#0008;border:1px solid #ffffff44;position:relative;overflow:hidden}
+.fxov.ug2 .abm i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--sp,0)*100%);background:linear-gradient(90deg,#ffb300,#ffe259);transition:width .2s}
+.fxov.ug2 .abm span{position:absolute;top:-13px;left:0;right:0;text-align:center;font:800 7.5px/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000;text-transform:uppercase}
+.fxov.ug2 .ab{pointer-events:auto;touch-action:none;width:46px;height:46px;border-radius:50%;border:2px solid #ffffff33;background:#101318bb;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;opacity:.45;filter:grayscale(1);transition:opacity .2s,filter .2s;position:relative}
+.fxov.ug2 .ab b{display:block;width:18px;height:18px;font-size:15px;line-height:18px}.fxov.ug2 .ab b svg{width:18px;height:18px}
+.fxov.ug2 .ab span{font:800 7.5px/1 system-ui,sans-serif;text-transform:uppercase}
+.fxov.ug2 .ab.on{opacity:1;filter:none;border-color:#ffd23f;background:radial-gradient(circle at 35% 30%,#ff9d2e,#c2410c);box-shadow:0 0 10px #ff9d2e88}
+.fxov.ug2.spfull .ab.on{animation:spgl 1s infinite alternate}
+.fxov.ug2 .ab.hit{animation:abh .3s}@keyframes abh{50%{transform:scale(.86)}}
+.fxov.ug2 .ab.no{animation:ubno .3s}
+.fxov.ug2 .grip{position:absolute;z-index:3;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid #fff;pointer-events:none;animation:grip .6s ease-out forwards;font:900 10px/46px system-ui,sans-serif;color:#fff;text-align:center;text-shadow:0 1px 3px #000;text-transform:uppercase}
+@keyframes grip{from{transform:scale(.4);opacity:.95}to{transform:scale(1.5);opacity:0}}
+.fxov.ug2.gblk::before{content:"🛡 GUARDIA";position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;font:900 11px/1 system-ui,sans-serif;color:#fff;background:#2563ebcc;padding:4px 10px;border-radius:8px;pointer-events:none}
+.fxov.ug2 .ghelp{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(330px,86%);background:#0b0d12e6;border:1px solid #ffffff33;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;pointer-events:auto;color:#fff}
+.fxov.ug2 .ghelp b{font:900 12px/1.2 system-ui,sans-serif;text-transform:uppercase;color:#ffd23f}
+.fxov.ug2 .ghelp span{font:600 10.5px/1.3 system-ui,sans-serif}
+.fxov.ug2 .ghelp em{font:800 10px/1 system-ui,sans-serif;font-style:normal;color:#9ca3af;text-align:center;margin-top:4px}
+@media (orientation:landscape) and (max-height:520px){.fxov.ug2 .ab{width:40px;height:40px}.fxov.ug2 .abw{gap:4px}}
 </style>
 </head>
 <body>
@@ -1809,7 +1831,8 @@ FX.control=function(A,B,o){
 FX.key=function(e,down){const L=FX.live;if(!L||L.mode!=='ctrl'||L.done)return;const k=e.key.toLowerCase(),P=L.P;
   if(DEV.ctl==='ufc'&&L.pos!=='suelo'&&!L.sub){if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){e.preventDefault();L.keys=L.keys||{};L.keys[k]=down;const K=L.keys;P.jx=((K.d||K.arrowright)?1:0)-((K.a||K.arrowleft)?1:0);P.jy=((K.s||K.arrowdown)?1:0)-((K.w||K.arrowup)?1:0);return}
     if(k==='f'){if(down&&!e.repeat)fxUfcSpecial(L,'pu');return}
-    const UK={j:['pu','t'],k:['pa','t'],u:['lh','n'],i:['rh','e'],h:['lh','e'],n:['ll','t'],m:['rl','t'],o:['rl','n'],p:['ll','n'],l:['rl','e'],t:['td','t'],e:['dodge','t']};if(UK[k]){if(down&&!e.repeat)fxUfcDo(L,UK[k][0],UK[k][1]);return}}
+    const AK={n:'lowk',m:'bodyk',o:'headk',t:'td'};if(AK[k]){if(down&&!e.repeat)fxAbil(L,AK[k]);return}
+    const UK={j:['lh','t'],k:['rh','t'],u:['lh','n'],i:['rh','e'],h:['lh','e'],e:['dodge','t']};if(UK[k]){if(down&&!e.repeat)fxUfcDo(L,UK[k][0],UK[k][1]);return}}
   if(k==='arrowleft'||k==='a'||k==='arrowright'||k==='d'){e.preventDefault();const v=(k==='arrowleft'||k==='a')?-1:1;P.man=down;if(down)P.mv=v;else if(P.mv===v)P.mv=0;return}
   if(DEV.ctl==='simple'&&(k==='j'||k==='k'||k==='f')){if(down&&!e.repeat)fxSimplePress(L,k==='k'?'k':'p');return}
   if(DEV.ctl==='simple'&&['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){e.preventDefault();L.keys=L.keys||{};L.keys[k]=down;const K=L.keys;P.jx=((K.d||K.arrowright)?1:0)-((K.a||K.arrowleft)?1:0);P.jy=((K.s||K.arrowdown)?1:0)-((K.w||K.arrowup)?1:0);if(P.jx&&P.jy){P.jx*=.71;P.jy*=.71}return}
@@ -2389,7 +2412,7 @@ function mhBuild(f,j,ctx){const MH=FX3.MH;if(!MH)return false;const T=THREE,{fem
   /* puños cerrados */
   const curl={};if(!REF)['L','R'].forEach(s=>{const ax=B('finger5-1.'+s).clone().sub(B('finger2-1.'+s)).normalize();if(s==='R')ax.negate();
     [2,3,4,5].forEach(fi=>[1,2,3].forEach(k=>{curl[`finger${fi}-${k}.${s}`]=new T.Quaternion().setFromAxisAngle(ax,(k===1?1.35:1.5)*(s==='L'?1:1))}));
-    const tax=B('finger1-2.'+s).clone().sub(B('finger1-1.'+s)).normalize().cross(new T.Vector3(0,1,0)).normalize();const th=FX3.THUMB||[.55,.9,.7,.5];[1,2,3].forEach(k=>curl[`finger1-${k}.${s}`]=new T.Quaternion().setFromAxisAngle(ax,(k===1?th[0]:th[1])*(s==='L'?1:1)).multiply(new T.Quaternion().setFromAxisAngle(tax,k===1?th[2]:th[3])))});
+    const tax=B('finger1-2.'+s).clone().sub(B('finger1-1.'+s)).normalize().cross(new T.Vector3(0,1,0)).normalize();const th=FX3.THUMB||[-.5,1.3,-1.3,.9];[1,2,3].forEach(k=>curl[`finger1-${k}.${s}`]=new T.Quaternion().setFromAxisAngle(ax,(k===1?th[0]:th[1])*(s==='L'?1:1)).multiply(new T.Quaternion().setFromAxisAngle(tax,k===1?th[2]:th[3])))});
   const hipRest=dW(j.hips),rootRest=J[0].clone().sub(j.root.worldToLocal(hipRest.clone()));
   const W=bones.map(()=>new T.Quaternion()),lq=new T.Quaternion(),iq=new T.Quaternion(),tw=new T.Quaternion();
   const rel=(a,b)=>{const qa=a.getWorldQuaternion(new T.Quaternion()),qb=b.getWorldQuaternion(new T.Quaternion());return qa.invert().multiply(qb)};
@@ -2443,7 +2466,7 @@ function fx3Step(F,dt){
     const k=1-Math.exp(-(F.kb||14)*dt*Math.sqrt(sp)),stand=F.plant,id=stand&&(F.base==='guard'||F.base==='block'),tt=F.t+F.ph;
     F.wph=(F.wph||0)+dt*(7+Math.min(F.spd||0,2.5)*3.2);const wk=id&&F.spd>.22?Math.sin(F.wph)*.45*Math.min(1,F.spd/1.2):0,bo=id?(Math.sin(tt*7.2)+1)*.05:0;
     J3.forEach(n=>{if(skip[n])return;const o=j[n],v=P[n];let ax=v[0],ay=v[1],az=v[2];
-      if(id){if(n==='spine'){ax+=Math.sin(tt*2.1)*.035;az+=Math.sin(tt*1.3)*.04;ay+=Math.sin(tt*1.6)*.05}else if(n==='lSh'){ax+=Math.sin(tt*3.3)*.09;az+=Math.sin(tt*2.2)*.04}else if(n==='rSh')ax+=Math.sin(tt*2.7+1)*.05;else if(n==='neck')ay+=Math.sin(tt*1.7)*.08;else if(n==='lKn'||n==='rKn')ax+=bo;
+      if(id){if(n==='spine'){ax+=Math.sin(tt*2.1)*.035;az+=Math.sin(tt*1.3)*.04;ay+=Math.sin(tt*1.6)*.05}else if(n==='lSh'){const pw=Math.pow(Math.max(0,Math.sin(tt*1.15)),10);ax+=Math.sin(tt*3.3)*.13-pw*.32;az+=Math.sin(tt*2.2)*.05;ay+=Math.cos(tt*3.3)*.07}else if(n==='rSh'){ax+=Math.sin(tt*2.7+1)*.1;ay+=Math.cos(tt*2.7+1)*.06;az+=Math.sin(tt*1.9+2)*.04}else if(n==='lEl'){const pw=Math.pow(Math.max(0,Math.sin(tt*1.15)),10);ax+=Math.sin(tt*3.3+.7)*.14+pw*.55}else if(n==='rEl')ax+=Math.sin(tt*2.7+1.7)*.12;else if(n==='neck')ay+=Math.sin(tt*1.7)*.08;else if(n==='lKn'||n==='rKn')ax+=bo;
         if(wk){if(n==='lHip')ax+=wk;else if(n==='rHip')ax-=wk;else if(n==='lKn')ax+=Math.max(0,-wk)*1.4;else if(n==='rKn')ax+=Math.max(0,wk)*1.4}}
       o.rotation.x+=(ax-o.rotation.x)*k;o.rotation.y+=(ay-o.rotation.y)*k;o.rotation.z+=(az-o.rotation.z)*k});
     h.position.y+=(hp[0]-h.position.y)*k;h.position.z+=(hp[1]-h.position.z)*k;h.rotation.x+=(hp[2]-h.rotation.x)*k;h.rotation.y+=(hp[3]-h.rotation.y)*k;h.rotation.z+=(hp[4]-h.rotation.z)*k;
@@ -2909,7 +2932,7 @@ try{if(!localStorage.getItem('octagono-ctl-ufc')){localStorage.setItem('octagono
 if(!['ufc','simple','gest','pad','keys'].includes(DEV.ctl))DEV.ctl='ufc';
 DEV.full=()=>DEV.touch||window.innerWidth<700;
 try{document.documentElement.classList.add(DEV.touch?'is-touch':'is-desk')}catch(e){}
-const CTLN={ufc:'Pro',simple:'Sencillo',gest:'Gestos',pad:'Avanzado',keys:'Teclado'};
+const CTLN={ufc:'Móvil',simple:'Sencillo',gest:'Gestos',pad:'Avanzado',keys:'Teclado'};
 function fxSetCtl(m){DEV.ctl=m;try{localStorage.setItem('octagono-ctl2',m)}catch(e){}}
 function fxHap(e){if(!DEV.touch||!navigator.vibrate||(typeof CTLS!=='undefined'&&!CTLS.vib))return;try{if(e.who==='b'&&e.hit)navigator.vibrate(e.kd||e.big?[60,40,80]:28);else if(e.who==='a'&&e.hit)navigator.vibrate(e.combo?[10,30,10]:10);else if(e.sub)navigator.vibrate(120)}catch(x){}}
 /* el combate a pantalla completa en móvil */
@@ -2951,15 +2974,13 @@ function fxCtlRender(L){
     ov.innerHTML=`<div class="fxsubov" data-g="fxmash"><b>${mine?'¡APRIETA!':'¡ESCAPA!'}</b><span>${FXE(S.name)} · toca cuando la aguja esté en verde</span>
       <div class="bar ${mine?'':'b'}"><i id="fxSubB" style="width:${S.p}%"></i></div><div class="fxtrk"><i class="fxzone" id="fxZn" style="left:${S.z-S.zw/2}%;width:${S.zw}%"></i><b id="fxNd"></b></div></div>`;
     c.innerHTML=strip;return}
-  if(mode==='ufc'&&!g){const kb=!DEV.touch;ov.className='fxov simple ufc u3';ctlApply(ov);
-    const ar=(n,e,s2)=>`<em class="ua n">${n}</em><em class="ua e">${e}</em><em class="ua s">${s2}</em>`;
-    let nf=0;try{nf=+localStorage.getItem('octagono-ufc-n')||0;localStorage.setItem('octagono-ufc-n',nf+1)}catch(e){}
-    ov.innerHTML=`<div class="sp"><div class="joyzone" id="fxJoy"><div class="joyb" id="fxJoyB"><b></b></div>${kb?'<u class="joyk">WASD</u>':''}</div>
-      <div class="u3w"><button class="sb ug blk" data-g="fxblk" aria-label="Guardia">${ar('↑','','↓')}<b>${SBI.blk}</b>${kb?'<u>Esp</u>':''}</button>
-      <button class="sb ub pa" data-u="pa" aria-label="Patada"><em class="rg"></em><i></i>${ar('alta','cuerpo','rodilla')}<b>${SBI.pa}</b><span>Patada</span>${kb?'<u>K</u>':''}</button>
-      <button class="sb ub pu" data-u="pu" aria-label="Puño"><em class="rg"></em><i></i>${ar('upper','gancho','codo')}<b>${SBI.pu}</b><span>Puño</span>${kb?'<u>J</u>':''}</button></div></div>
-      ${nf<4?'<div class="shint">Toca: golpe · Desliza ↑ → ↓: variantes · Mantén 🛡 guardia · 🛡↑ derribo · 🛡↓ esquiva</div>':''}`;
-    c.innerHTML=strip;fxJoyInit(L,G$('#fxJoy'));fxUfcInit(L,ov);return}
+  if(mode==='ufc'&&!g){const kb=!DEV.touch;ov.className='fxov simple ufc ug2';ctlApply(ov);
+    let nf=0;try{nf=+localStorage.getItem('octagono-ufc2-n')||0;localStorage.setItem('octagono-ufc2-n',nf+1)}catch(e){}
+    const A=(k,ic,lab,c)=>`<button class="ab" data-ab="${k}" style="--c:${c}" aria-label="${lab}"><b>${ic}</b><span>${lab}</span></button>`;
+    ov.innerHTML=`<div class="gz" id="fxGz"></div>
+      <div class="abw"><div class="abm"><i></i><span>Energía</span></div>${A('lowk',SBI.pa,'Baja',20)}${A('bodyk',SBI.pa,'Cuerpo',30)}${A('headk',SBI.pa,'Alta',55)}${A('td','⤵','Derribo',35)}</div>
+      ${nf<4?`<div class="ghelp"><b>Cómo pelear</b><span>👆 Toca: jab (izq.) · directo (der.)</span><span>↔ Desliza de lado: gancho</span><span>↗ Desliza arriba: uppercut</span><span>✌ Dos dedos: guardia</span><span>⬅ Desliza hacia atrás: esquiva · dos veces: retrocede</span><span>➡➡ Dos veces adelante: avanza</span><span>⚡ Golpea para cargar energía y usar patadas y derribo</span>${kb?'<span>Teclado: J/K puños · U upper · H gancho · Espacio guardia · E esquiva · N/M/O patadas · T derribo</span>':''}<em>Toca para empezar</em></div>`:''}`;
+    c.innerHTML=strip;fxGzInit(L,ov);return}
   if(mode==='simple'||mode==='ufc'){const kb=!DEV.touch;
     ov.innerHTML=`<div class="sp">${g?'<span></span>':`<div class="joyzone" id="fxJoy"><div class="joyb" id="fxJoyB"><b></b><span>Mover</span></div>${kb?'<u class="joyk">WASD / flechas</u>':''}</div>`}<div class="sr3"><button class="sb blk" data-g="fxblk" aria-label="Bloqueo"><em class="rg"></em><b>${SBI.blk}</b><span>${g?'Cubrirse':'Bloqueo'}</span>${kb?'<u>Espacio</u>':''}</button><div class="sr"><button class="sb pu" data-g="fxs" data-v="p"><em class="rg"></em><i></i><b>${SBI.pu}</b><span>${g?(top?'Golpes':'Levantarse'):'Puño'}</span>${kb?'<u>J</u>':''}</button><button class="sb pa" data-g="fxs" data-v="k"><em class="rg"></em><i></i><b>${g?SBI.up:SBI.pa}</b><span>${g?(top?'Avanzar':'Barrida'):'Patada'}</span>${kb?'<u>K</u>':''}</button></div></div><div class="srit" aria-hidden="true"><i></i><span>Ritmo</span></div></div><div class="shint">${g?'Puño + patada a la vez: sumisión':'Golpea cuando el anillo esté verde · machacar te cansa y el rival te bloquea · puño + patada: derribo'}</div>`;
     c.innerHTML=strip;if(!g)fxJoyInit(L,G$('#fxJoy'));return}
@@ -3027,7 +3048,7 @@ const SBI={pu:'<svg viewBox="0 0 32 32"><path d="M8 13.5c0-3.6 2.6-6 6.2-6h4.6c3
 function fxBtnState(L){const ov=G$('#fxOv');if(!ov||!ov.classList.contains('simple'))return;const P=L.P,now=Date.now();let rd=1;
   if(P.stun>now)rd=0;else if(P.act){const m=MV[P.act.k]||{w:300,rc:300};rd=P.act.ph==='w'?0:FXC(1-(P.act.until-now)/Math.max(1,m.rc),0,1)}
   const bu=Math.max(0,(P.burst||0)-Math.max(0,(now-(P.bT||now))/1000*.55));ov.style.setProperty('--rd',rd.toFixed(2));ov.style.setProperty('--bu',FXC(bu/5,0,1).toFixed(2));
-  ov.classList.toggle('hot',bu>3);ov.classList.toggle('noair',P.sta<22);ov.classList.toggle('rdy',rd>=1);ov.classList.toggle('guard',!!P.blk);ov.style.setProperty('--sp',FXC((P.spm||0)/100,0,1).toFixed(2));ov.classList.toggle('spfull',(P.spm||0)>=100)}
+  ov.classList.toggle('hot',bu>3);ov.classList.toggle('noair',P.sta<22);ov.classList.toggle('rdy',rd>=1);ov.classList.toggle('guard',!!P.blk);if(L.pos==='pie'&&!L.done&&!L.pause&&!L.tut){const dt=Math.min(.3,(now-(P.spT||now))/1000);P.spm=Math.min(100,(P.spm||0)+dt*2.5)}P.spT=now;ov.style.setProperty('--sp',FXC((P.spm||0)/100,0,1).toFixed(2));ov.classList.toggle('spfull',(P.spm||0)>=100);ov.querySelectorAll('[data-ab]').forEach(b=>b.classList.toggle('on',(P.spm||0)>=(ABC[b.dataset.ab]||30)))}
 /* controles Pro (estilo UFC): cada botón es una extremidad; tocar = golpe básico, deslizar = variante */
 const UFCOK=['jab','cross','hook','upper','elbow','superman','lowk','knee','spin','bodyk','headk','td','dodge'];
 const UFCMAP={pu:{t:'jab',n:'upper',e:'hook',s:'elbow'},pa:{t:'lowk',n:'headk',e:'bodyk',s:'knee'},lh:{t:'jab',n:'upper',e:'hook',s:'elbow'},rh:{t:'cross',n:'upper',e:'hook',s:'superman'},ll:{t:'lowk',n:'knee',e:'spin',s:'lowk'},rl:{t:'bodyk',n:'headk',e:'spin',s:'lowk'},dodge:{t:'dodge'},td:{t:'td'}};
@@ -3037,6 +3058,33 @@ function fxUfcDo(L,id,dir){if(!L||L.done)return;if(L.sub){FX.mash();return}const
   if(L.dist<.95&&k==='jab')k='elbow';
   const rg=RNG[k];if(rg&&L.dist>rg[1]&&L.dist<=rg[1]+.45&&!P.act)L.dist=Math.max(rg[1]-.12,L.dist-.45);
   const ok=L.start(P,k);const el=document.querySelector('[data-u="'+id+'"]');if(el){const s=el.querySelector('i');if(s&&MV[k]){s.textContent=fxCap(MV[k].n);s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}el.classList.remove('hit');void el.offsetWidth;el.classList.add(ok?'hit':'no')}}
+const ABC={lowk:20,bodyk:30,headk:55,td:35};
+function fxScrX(id){try{const F=FX3.F[id],c=FX3.sc&&FX3.sc.cam;if(!F||!c)return null;const v=new THREE.Vector3();F.j.root.getWorldPosition(v);v.project(c);return v.x}catch(e){return null}}
+function fxFwd(){const a=fxScrX('fxA'),b=fxScrX('fxB');return a==null||b==null?1:(b>=a?1:-1)}
+function fxRip(ov,x,y,t){const r=ov.getBoundingClientRect(),e=document.createElement('span');e.className='grip';e.style.left=(x-r.left)+'px';e.style.top=(y-r.top)+'px';if(t)e.textContent=t;ov.appendChild(e);setTimeout(()=>e.remove(),650)}
+function fxAbil(L,k){const P=L.P;if(!L||L.done||L.pos==='suelo'||L.sub)return;const c=ABC[k]||30;if((P.spm||0)<c||P.act){const b=G$('[data-ab="'+k+'"]');if(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}return}
+  let kk=k;if(k==='bodyk'&&L.dist<1.0)kk='knee';const full=(P.spm||0)>=100;
+  if(L.guest){try{L.send('u:'+kk)}catch(e){}P.spm-=c;return}
+  const rg=RNG[kk];if(rg&&L.dist>rg[1]&&L.dist<=rg[1]+.8&&!P.act)L.dist=Math.max(rg[1]-.12,L.dist-.8);
+  if(L.start(P,kk)){P.spm-=c;if(full){P.spx=1;fxBig('¡ESPECIAL!')}const b=G$('[data-ab="'+k+'"]');if(b){b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')}}}
+function fxGzInit(L,ov){const z=ov&&ov.querySelector('#fxGz');if(!z)return;const P=L.P,pts={};let blk=false,lastBack=0,lastFwd=0;
+  const hp=ov.querySelector('.ghelp');if(hp)hp.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();hp.remove()});
+  ov.querySelectorAll('[data-ab]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fxAbil(L,b.dataset.ab)}));
+  const setB=on=>{if(blk===on)return;blk=on;try{if(on){P.blk=true;P.blkT=Date.now()}else P.blk=false;L.setBlk(P,on)}catch(e){}ov.classList.toggle('gblk',on)};
+  const n=()=>Object.keys(pts).length;
+  z.addEventListener('pointerdown',e=>{e.preventDefault();try{z.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]={x:e.clientX,y:e.clientY,t:Date.now(),done:false};
+    if(n()>=2){Object.values(pts).forEach(q=>q.done=true);setB(true)}});
+  z.addEventListener('pointermove',e=>{const q=pts[e.pointerId];if(!q||q.done)return;const dx=e.clientX-q.x,dy=e.clientY-q.y;if(Math.hypot(dx,dy)<30)return;q.done=true;
+    const ax=Math.abs(dx),ay=Math.abs(dy),fw=fxFwd(),now=Date.now();
+    if(ax>ay*1.7){const back=Math.sign(dx)===-fw;
+      if(back){if(now-lastBack<650){lastBack=0;if(!P.act&&L.pos==='pie'&&!L.guest){L.dist=Math.min(2.4,L.dist+.5);fxRip(ov,e.clientX,e.clientY,'⬅⬅')}return}lastBack=now;fxRip(ov,e.clientX,e.clientY,'esquiva');return fxUfcDo(L,'dodge','t')}
+      if(now-lastFwd<650&&!P.act&&L.pos==='pie'&&!L.guest){lastFwd=0;L.dist=Math.max(.9,L.dist-.5);fxRip(ov,e.clientX,e.clientY,'➡➡');return}lastFwd=now;
+      fxRip(ov,e.clientX,e.clientY);return fxUfcDo(L,'pu','e')}
+    if(dy<0){fxRip(ov,e.clientX,e.clientY);return fxUfcDo(L,'pu','n')}
+    fxRip(ov,e.clientX,e.clientY,'esquiva');fxUfcDo(L,'dodge','t')});
+  const up=e=>{const q=pts[e.pointerId];if(!q)return;delete pts[e.pointerId];if(blk&&n()<2)setB(false);if(q.done)return;
+    const r=z.getBoundingClientRect(),left=e.clientX<r.left+r.width/2;fxRip(ov,e.clientX,e.clientY);fxUfcDo(L,left?'lh':'rh','t')};
+  z.addEventListener('pointerup',up);z.addEventListener('pointercancel',e=>{delete pts[e.pointerId];if(n()===0)setB(false)});z.addEventListener('contextmenu',e=>e.preventDefault())}
 function fxUfcSpecial(L,id){const P=L.P;if(!L||L.done||L.pos==='suelo'||(P.spm||0)<100||P.act)return;const k=id==='pu'?(L.dist<1.05?'upper':'superman'):(L.dist<1.15?'knee':'headk');
   if(L.guest){try{L.send('u:'+k)}catch(e){}P.spm=0;return}
   const rg=RNG[k];if(rg&&L.dist>rg[1]&&L.dist<=rg[1]+.6)L.dist=Math.max(rg[1]-.12,L.dist-.6);
@@ -3139,8 +3187,9 @@ async function bugSend(){const t=(document.getElementById('bugt')||{}).value||''
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
   if(g==='bug')bugOpen();else if(g==='bugsend')bugSend();else if(g==='bugcopy'){try{navigator.clipboard.writeText(window.__bugTxt||'');b.textContent='¡Copiado!'}catch(x){}}});
 
-const GAME_VER=45;
-const CHANGELOG=[[45,'4 dic 2026',['Controles Pro simplificados: ahora solo tres botones (Puño, Patada y Guardia) y un joystick más pequeño y transparente. Mucho más espacio libre para ver la pelea','Puño: toca para jab, vuelve a tocar rápido para el directo; desliza ↑ uppercut, → gancho, ↓ codo. Patada: toca baja; ↑ alta, → al cuerpo, ↓ rodilla','Guardia: mantén para bloquear; desliza ↑ para derribar y ↓ para esquivar','Nuevo GOLPE ESPECIAL estilo móvil: al conectar golpes se llena el anillo dorado de los botones; cuando brille, mantén pulsado Puño o Patada para soltar un golpe especial más potente a cámara lenta. El rival también tiene el suyo: ¡ojo con su guardia!','El codo giratorio de espaldas sale mucho menos','La ayuda de controles solo aparece en tus primeros combates','Teclado: J puño, K patada, F especial, Espacio guardia, T derribo, E esquivar']],
+const GAME_VER=46;
+const CHANGELOG=[[46,'5 dic 2026',['Nuevo control de combate al estilo de los juegos de UFC para móvil, sin botones de golpe: toca la mitad izquierda de la pantalla para el jab y la derecha para el directo, desliza de lado para el gancho y hacia arriba para el uppercut','Guardia con dos dedos en la pantalla; desliza hacia atrás para esquivar (dos veces seguidas para retroceder) y dos veces hacia delante para avanzar','Las patadas (baja, al cuerpo y alta) y el derribo se cargan con energía: se llena al conectar golpes y poco a poco con el tiempo. Si la energía está al máximo, el golpe sale como especial','Cada toque o deslizamiento deja una marca en la pantalla para que veas qué has hecho','Guía rápida de controles en tus primeros combates','Manos arregladas: el pulgar ya no se queda estirado, ahora queda cerrado dentro del puño','Las manos se mueven en guardia: tantean, giran y la mano adelantada amaga de vez en cuando','Teclado: J jab, K directo, U uppercut, H gancho, Espacio guardia, E esquiva, N/M/O patadas, T derribo']],
+[45,'4 dic 2026',['Controles Pro simplificados: ahora solo tres botones (Puño, Patada y Guardia) y un joystick más pequeño y transparente. Mucho más espacio libre para ver la pelea','Puño: toca para jab, vuelve a tocar rápido para el directo; desliza ↑ uppercut, → gancho, ↓ codo. Patada: toca baja; ↑ alta, → al cuerpo, ↓ rodilla','Guardia: mantén para bloquear; desliza ↑ para derribar y ↓ para esquivar','Nuevo GOLPE ESPECIAL estilo móvil: al conectar golpes se llena el anillo dorado de los botones; cuando brille, mantén pulsado Puño o Patada para soltar un golpe especial más potente a cámara lenta. El rival también tiene el suyo: ¡ojo con su guardia!','El codo giratorio de espaldas sale mucho menos','La ayuda de controles solo aparece en tus primeros combates','Teclado: J puño, K patada, F especial, Espacio guardia, T derribo, E esquivar']],
 [44,'4 dic 2026',['Nuevos controles Pro al estilo UFC: joystick libre para moverte por toda la jaula y un botón por extremidad (Jab, Directo, pierna izquierda y pierna derecha). Toca para el golpe básico y desliza sobre el botón para la variante: uppercut, gancho, codo, superman, rodilla, patada alta, baja o giratoria. Bloqueo, esquiva y derribo aparte','Golpes revisados uno a uno a cámara lenta: el gancho ya va con el codo doblado en arco y el uppercut sube desde abajo; se quitan los movimientos que deformaban el brazo','Más margen para encadenar golpes: las pulsaciones al final de un golpe ya no se pierden','En el online, tu rival recibe exactamente el golpe que eliges','Teclado (modo Pro): J jab, K directo, U uppercut, H/I ganchos, N baja, M cuerpo, O alta, P rodilla, L giratoria, T derribo, E esquivar, Espacio bloqueo','El árbitro se aparta más del centro de la imagen']],
 [43,'4 dic 2026',['El juego ya gira con el móvil: vertical u horizontal según lo pongas (la pantalla completa ya no lo bloquea en horizontal)','Menú principal con luchadores en 3D de verdad, distintos cada vez que entras','Nueva calidad gráfica Ultra (Full HD o más) en Ajustes de control, y retratos 3D más nítidos','Pelo con más detalle (mechones y brillo)','Arreglado: la tabla de rankings se salía de la pantalla en el móvil','Arreglado: en vertical los botones de abajo del combate se cortaban']],
 [42,'4 dic 2026',['Adiós a los muñecos pixelados: rivales, pesaje, rueda de prensa y listas muestran retratos en 3D de cada luchador','Entrada al octágono con cara a cara: los dos luchadores frente a frente con el árbitro dando las últimas instrucciones','Pelea en el suelo más viva: pases de guardia y barridas con movimiento y forcejeo durante las sumisiones','Cortes y médico: si los codazos o rodillas abren la ceja, el árbitro para el combate y el médico decide si sigue','Resumen al acabar: golpes lanzados y conectados, precisión, bloqueos, derribos, control y quién ganó cada asalto','Sonido más contundente: golpes distintos en cara, cuerpo, piernas y bloqueos, y un público que sube con la emoción','Ranking mundial de jugadores online: gana duelos 1 vs 1 para subir puntos','Rueda de prensa antes de las peleas estelares y de título: responde con respeto, provoca o mantente frío; cambia tu moral, tu bolsa y la actitud del rival','Tu equipo: ficha entrenadores de boxeo, lucha, jiu-jitsu y preparación física para entrenar mejor','Calidad automática en dos niveles: si el móvil va justo durante el combate, el juego baja el detalle para ir fluido']],
