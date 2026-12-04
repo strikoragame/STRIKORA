@@ -3859,6 +3859,7 @@ document.addEventListener('click',async e=>{if(MODE!=='online')return;
     st.note=`${x.n} completado: +${x.xp} XP${gains.length?' y +1 en '+gains.map(k=>ST.find(s=>s[0]===k)[1]).join(', '):''}.`}
   else if(a==='pres'){const m=meM();if(!m||m.lvl<MAXLV||m.pr>=MAXPR)return;const L=st.L;saveMine(d=>{const E=d.leagues[L];E.xpOff=m.tot;E.pr=m.pr+1;E.prSum=num(E.prSum)+MAXLV-1})}
   else if(a==='addf')addFriend();
+  else if(a==='dping')duelPing(v);
   else if(a==='delf'){const u=v;saveMine(d=>{d.friends=(Array.isArray(d.friends)?d.friends:[]).filter(x=>x!==u)})}
   else if(a==='duel'){if(!DUEL.room||DUEL.inv||ro)return;DUEL.stake=Math.min(DUEL.st|0,myCoins());DUEL.inv={to:v,id:'d'+Math.random().toString(36).slice(2,12),t:Date.now(),stake:DUEL.stake};try{await DUEL.room.presence({inv:DUEL.inv})}catch(x){}renderFriends();const inv=DUEL.inv;setTimeout(()=>{if(DUEL.inv===inv){DUEL.inv=null;try{DUEL.room.presence({inv:null})}catch(x){}st.note='Tu amigo no ha respondido al reto.';if(MODE==='online')render()}},60000)}
   else if(a==='leave'){modal(`<h2>¿Salir de la liga?</h2><p>Tu luchador y su progreso en esta liga se borran. Los combates ya disputados se quedan en el historial.</p><p style="display:flex;gap:10px"><button class="red" data-a="leave-yes">Salir</button><button class="ghost" data-a="close">Cancelar</button></p>`)}
@@ -3891,13 +3892,24 @@ function duelF(x){x=x&&typeof x==='object'?x:{};const hex=v=>typeof v==='string'
   Object.keys(f).forEach(k=>f[k]===undefined&&delete f[k]);return f}
 function duelRec(uid){const ds=(st.mine&&Array.isArray(st.mine.duels)?st.mine.duels:[]).filter(d=>d&&d.vs===uid);const w=ds.filter(d=>d.w).length;return [w,ds.length-w]}
 const duelOnline=uid=>DUEL.peers.some(p=>!p.isMe&&p.by===uid);
+DUEL.fby=[];DUEL.invs=[];
+function duelWatch(){if(DUEL._w||!db||!me)return;DUEL._w=1;
+  try{db.collection('players').where('friends','array-contains',me).onSnapshot(s=>{DUEL.fby=s.docs.map(d=>d.id).filter(u=>u!==me);duelNames(DUEL.fby);
+    const mine=(st.mine&&Array.isArray(st.mine.friends)?st.mine.friends:[]),add=DUEL.fby.filter(u=>!mine.includes(u));
+    if(add.length&&!ro&&st.mineLoaded)saveMine(x=>{x.friends=[...new Set([...(Array.isArray(x.friends)?x.friends:[]).filter(y=>typeof y==='string'),...add])].slice(0,50)});renderFriends()},()=>{})}catch(e){}
+  try{db.collection('players').where('ping.to','==',me).onSnapshot(s=>{DUEL.invs=s.docs.map(d=>({u:d.id,p:(d.data()||{}).ping||{}})).filter(x=>Date.now()-num(x.p.t)<2*86400000);duelNames(DUEL.invs.map(x=>x.u));renderFriends();
+    const nw=DUEL.invs.filter(x=>num(x.p.t)>(DUEL._seenInv||0));if(nw.length&&DUEL._seenInv){try{AUD.sfx('bell')}catch(e){}}DUEL._seenInv=Math.max(Date.now(),...DUEL.invs.map(x=>num(x.p.t)))},()=>{})}catch(e){}}
+async function duelPing(u){if(ro||!u)return;const L=st.L&&(st.leagues||[]).find(x=>x.id===st.L);await saveMine(d=>{d.ping={to:u,t:Date.now(),L:L?L.id:'',ln:L?str(L.name,40):''}});st.note='📩 Invitación enviada a '+(st.names[u]||'tu amigo')+'. Le aparecerá en cuanto abra el juego.';render()}
+function invHtml(){const mineIn=(st.mine&&Array.isArray(st.mine.in))?st.mine.in:[];return (DUEL.invs||[]).map(x=>{const on=duelOnline(x.u),nm=esc(st.names[x.u]||'Un amigo'),L=str(x.p.L,40),mins=Math.max(1,Math.round((Date.now()-num(x.p.t))/60000));
+  return `<div class="frow inc"><span class="dot ${on?'on':''}"></span><div><b>📩 ${nm}</b><span>te invita a jugar${L?` y a su liga «${esc(str(x.p.ln,40)||'liga')}»`:''} · hace ${mins<60?mins+' min':Math.round(mins/60)+' h'}</span></div>
+  ${L&&!mineIn.includes(L)?`<button class="ghost" data-a="join" data-v="${esc(L)}">Unirme a la liga</button>`:''}<button class="red" data-a="duel" data-v="${esc(x.u)}" ${on&&!ro&&DUEL.room&&!DUEL.inv?'':'disabled'}>${on?'Retar 1 vs 1':'Desconectado'}</button></div>`}).join('')}
 function friendsHtml(){const fr=(st.mine&&Array.isArray(st.mine.friends)?st.mine.friends:[]).filter(x=>typeof x==='string').slice(0,50);
   const inc=DUEL.peers.filter(p=>!p.isMe&&p.by&&p.presence&&p.presence.inv&&p.presence.inv.to===me&&Date.now()-num(p.presence.inv.t)<60000);
-  let h=inc.map(p=>`<div class="frow inc"><span class="dot on"></span><div><b>${esc(st.names[p.by]||'Un jugador')}</b><span>te reta a un 1 vs 1 en directo${num(p.presence.inv.stake)>0?` · apuesta ${num(p.presence.inv.stake)} 🪙`:''}</span></div><button class="red" data-g="dacc" data-v="${esc(p.presence.inv.id)}" data-u="${esc(p.by)}">Aceptar</button><button class="ghost" data-g="ddec" data-v="${esc(p.presence.inv.id)}" data-u="${esc(p.by)}">No</button></div>`).join('');
+  let h=invHtml()+inc.map(p=>`<div class="frow inc"><span class="dot on"></span><div><b>${esc(st.names[p.by]||'Un jugador')}</b><span>te reta a un 1 vs 1 en directo${num(p.presence.inv.stake)>0?` · apuesta ${num(p.presence.inv.stake)} 🪙`:''}</span></div><button class="red" data-g="dacc" data-v="${esc(p.presence.inv.id)}" data-u="${esc(p.by)}">Aceptar</button><button class="ghost" data-g="ddec" data-v="${esc(p.presence.inv.id)}" data-u="${esc(p.by)}">No</button></div>`).join('');
   if(!fr.length)return h+'<p class="note">Aún no tienes amigos añadidos. Pásales tu código y pídeles el suyo.</p>';
   return h+fr.map(u=>{const on=duelOnline(u),[w,l]=duelRec(u),wait=DUEL.inv&&DUEL.inv.to===u;
     return `<div class="frow"><span class="dot ${on?'on':''}" title="${on?'En línea':'Desconectado'}"></span><div><b>${esc(st.names[u]||'Jugador')}</b><span>${on?'En línea':'Desconectado'} · ${w}-${l} contra ti</span></div>
-    ${wait?`<button class="ghost" data-g="duelc">Esperando… cancelar</button>`:`<button class="red" data-a="duel" data-v="${esc(u)}" ${on&&!ro&&DUEL.room&&!DUEL.inv?'':'disabled'}>Retar 1 vs 1</button>`}<button class="ghost sm" data-a="delf" data-v="${esc(u)}" aria-label="Quitar amigo">✕</button></div>`}).join('')}
+    ${wait?`<button class="ghost" data-g="duelc">Esperando… cancelar</button>`:(on?`<button class="red" data-a="duel" data-v="${esc(u)}" ${!ro&&DUEL.room&&!DUEL.inv?'':'disabled'}>Retar 1 vs 1</button>`:`<button class="ghost" data-a="dping" data-v="${esc(u)}" ${ro?'disabled':''}>📩 Invitar</button>`)}<button class="ghost sm" data-a="delf" data-v="${esc(u)}" aria-label="Quitar amigo">✕</button></div>`}).join('')}
 function duelCard(){if(!db||!me)return '';const code=st.mine&&st.mine.code||'…',team=duelTeam(),sel=duelSel();
   return `<section class="card duelc"><div class="dch"><div><h2>Amigos · 1 vs 1 en directo</h2><p class="note">Añade a tus amigos con su código y retadles a un combate en tiempo real: cada uno controla a su luchador desde su móvil o su PC. Los dos tenéis que tener el juego abierto.</p></div><div class="mycode"><span>Tu código</span><b>${esc(code)}</b><button class="ghost sm" data-a="shcode" data-v="${esc(code)}">Compartir</button></div></div>
   ${DUEL.room?'':'<p class="warn">El 1 vs 1 en directo no está disponible en esta vista.</p>'}
@@ -3929,14 +3941,14 @@ function duelToast(uid,id){let t=document.getElementById('duelToast');if(!t){t=d
   t.innerHTML=`<b>¡Reto 1 vs 1!</b><span></span><div><button class="red" data-g="dacc" data-v="${esc(id)}" data-u="${esc(uid)}">Aceptar</button><button class="ghost" data-g="ddec" data-v="${esc(id)}" data-u="${esc(uid)}">Rechazar</button></div>`;
   t.querySelector('span').textContent=(st.names[uid]||'Un amigo')+' te reta a un combate en directo.';t.hidden=false;try{AUD.sfx('bell')}catch(e){}
   clearTimeout(t._tm);t._tm=setTimeout(()=>{t.hidden=true},45000)}
-async function duelInit(){if(!window.claude||!window.claude.use)return;try{DUEL.room=await window.claude.use('room')}catch(e){DUEL.room=null}if(!DUEL.room){renderFriends();return}
+async function duelInit(){try{duelWatch()}catch(e){}if(!window.claude||!window.claude.use)return;try{DUEL.room=await window.claude.use('room')}catch(e){DUEL.room=null}if(!DUEL.room){renderFriends();return}
   try{DUEL.room.presence({u:me}).catch(()=>{});DUEL.room.onPeers(ch=>{DUEL.peers=ch.peers||[];duelPeers()},()=>{})}catch(e){DUEL.room=null}
   const ensure=()=>{if(!st.mineLoaded){setTimeout(ensure,600);return}if(!ro&&(!st.mine||!st.mine.code)){const c=Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');saveMine(d=>{d.code=c})}
     duelNames((st.mine&&st.mine.friends||[]).filter(x=>typeof x==='string'));if(MODE==='online'&&st.view==='lobby')render()};ensure()}
 async function addFriend(){const code=String(st.fcode||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(code.length<4){st.note='Escribe el código de tu amigo.';render();return}
   if(st.mine&&st.mine.code===code){st.note='Ese es tu propio código.';render();return}
   try{const s=await db.collection('players').where('code','==',code).get();const d=s.docs&&s.docs[0];if(!d){st.note='No hay nadie con ese código.';render();return}
-    const uid=d.id;await saveMine(x=>{x.friends=[...new Set([...(Array.isArray(x.friends)?x.friends:[]).filter(y=>typeof y==='string'),uid])].slice(0,50)});st.fcode='';st.note='';duelNames([uid]);render()}
+    const uid=d.id;await saveMine(x=>{x.friends=[...new Set([...(Array.isArray(x.friends)?x.friends:[]).filter(y=>typeof y==='string'),uid])].slice(0,50)});st.fcode='';st.note='✅ Amigo añadido y guardado en tu lista. Cuando esté conectado podrás retarle; si no, mándale una invitación.';duelNames([uid]);render()}
   catch(e){st.note='No se pudo buscar el código. Inténtalo de nuevo.';render()}}
 function duelMyF(){const t=duelTeam(),f=t[duelSel()]||DNOV;return f===DNOV?{...DNOV,name:str(st.mine&&st.mine.team,24)||str(st.names[me],24)||'Novato'}:f}
 async function duelJoin(id,role,opp){if(DUEL.busy||!DUEL.room)return;DUEL.busy=true;const t=document.getElementById('duelToast');if(t)t.hidden=true;
