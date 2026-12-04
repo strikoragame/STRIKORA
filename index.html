@@ -501,7 +501,7 @@ label .flg{width:22px;height:16px;margin-left:6px}
     const d=document.createElement('div');d.className='fbname';
     d.innerHTML=`<div class="fbbox"><h2>¿Cómo te llamas?</h2><p>Es el nombre que verán tus amigos en las ligas y en los retos 1 vs 1.</p><input maxlength="20" autocomplete="nickname" placeholder="Tu nombre" value="${esc(cur||'')}"><button>Entrar</button></div>`;
     document.body.appendChild(d);const i=d.querySelector('input'),b=d.querySelector('button');setTimeout(()=>i.focus(),50);
-    const go=()=>{const v=i.value.replace(/\s+/g,' ').trim().slice(0,20);if(!v){i.focus();return}localStorage.setItem(NK,v);d.remove();res(v)};
+    const go=()=>{const v=i.value.replace(/\s+/g,' ').trim().slice(0,20);if(!v){i.focus();return}const first=!cur;localStorage.setItem(NK,v);d.remove();res(v);if(first&&!force)setTimeout(()=>location.reload(),600)};
     b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}})}
   let userNs=null,userP=null;
   function getUser(){return userP||(userP=mkUser().catch(e=>{userP=null;throw e}))}
