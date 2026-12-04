@@ -489,6 +489,128 @@ label .flg{width:22px;height:16px;margin-left:6px}
 .fxov .srit span{font:800 10px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#fff;text-shadow:0 1px 0 #000;opacity:.8}
 .fxov .srit i{width:90px;height:7px;border-radius:5px;background:#0008;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #fff3}
 .fxov .srit i::after{content:'';position:absolute;inset:0;width:calc(var(--bu,0)*100%);background:linear-gradient(90deg,#7dff9a,#ffd23e 60%,#ff4b4b);border-radius:5px;transition:width .15s}
+/* ===== Act. 41: interfaz compacta (menos scroll, todo más resumido) ===== */
+main#app{font-size:14px}
+main#app section,main#app .card{padding:12px 14px!important;margin-bottom:10px!important;border-radius:12px}
+main#app h2{font-size:20px;margin:0 0 6px}main#app h3{font-size:16px;margin:0 0 6px}
+main#app .note,main#app p.note{font-size:12px;line-height:1.35;margin:6px 0 0}
+main#app button{min-height:34px}main#app button.sm,main#app .ghost.sm{min-height:28px;padding:3px 10px;font-size:12px}
+.top{padding-bottom:6px}.top .chips button{min-height:34px;font-size:13px;padding:4px 10px}
+nav#tabs button{min-height:44px;font-size:12px}
+/* recompensa diaria en una línea */
+main#app .daily{display:flex;align-items:center;gap:10px}
+main#app .daily>div{flex:1;min-width:0}main#app .daily b{font-size:17px}
+main#app .daily span{display:block;font-size:12px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+main#app .daily .dstrip{margin-top:4px}main#app .daily .dstrip i{width:20px;height:20px;font-size:11px}
+main#app .daily button{flex:none;padding:6px 12px}
+/* temporada */
+main#app .seas p{font-size:12px;margin:4px 0}main#app .seas .bar{height:6px;margin:4px 0}
+main#app .seas .tl{gap:3px}main#app .seas .tl .tier{font-size:10px;padding:1px 6px}
+/* misiones */
+main#app .dmbox .dmrow{padding:4px 0;min-height:0;font-size:13px}main#app .dmbox .dmrow button{min-height:26px;padding:2px 9px;font-size:11px}
+/* promotoras */
+main#app .promo>span{font-size:12px}
+main#app .promo .pchips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+main#app .promo .pchips button{padding:7px 8px;min-height:0}main#app .promo .pchips b{font-size:12px}
+main#app .promo .pchips span{font-size:10.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+/* ficha del luchador: avatar al lado de los datos */
+main#app .hero{display:grid!important;grid-template-columns:140px 1fr;gap:10px;align-items:start}
+main#app .hero .ring{width:140px!important;height:205px!important;min-height:0}
+main#app .hero .ring svg{display:none}
+main#app .hero .ring .av,main#app .hero .ring .av3{width:140px!important;height:205px!important}
+main#app .hero .ring canvas{width:140px!important;height:203px!important}
+main#app .hero .ovr{transform:scale(.72);transform-origin:top left}
+main#app .hero .info h1{font-size:24px;line-height:1.05;margin:0 0 4px}
+main#app .hero .meta{gap:4px}main#app .hero .meta .tag{font-size:11px;padding:2px 7px}
+main#app .hero .lv .disp{font-size:22px}main#app .hero .lv{margin:4px 0}
+main#app .hero .duo{gap:6px}main#app .hero .duo>div{padding:6px 8px}
+main#app .hero .duo .disp,main#app .hero .duo b{font-size:18px}
+main#app .hero .spl{font-size:11px}main#app .hero .spl .note{font-size:11px}
+main#app .hero .shb{min-height:30px;padding:4px 10px;font-size:12px}
+main#app .hero .info>div:last-child{display:flex;flex-wrap:wrap;gap:6px}
+/* atributos en dos columnas, más pequeños */
+main#app .card .st{display:grid;grid-template-columns:62px 1fr 24px;gap:6px;align-items:center;font-size:12px;padding:2px 0;min-height:0}
+main#app .card .st>span:last-child:empty{display:none}
+main#app .card .st .bar{height:6px}main#app .card .st b{font-size:13px;text-align:right}
+main#app .card:has(> .st){display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+main#app .card:has(> .st)>*:not(.st){grid-column:1/-1}
+main#app .foc{gap:4px}main#app .foc>*{font-size:11px;padding:3px 6px;min-height:0}
+/* plan de la semana en cuadrícula */
+main#app .tr{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+main#app .tr button{padding:7px 9px;min-height:0;text-align:left}
+main#app .tr button b{font-size:13px}main#app .tr button span{font-size:10.5px;line-height:1.25;display:block}
+main#app .tr button span:nth-of-type(1){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.foot{font-size:10px!important;line-height:1.3;padding:10px 14px!important}
+@media (min-width:760px){main#app .hero{grid-template-columns:190px 1fr}main#app .hero .ring,main#app .hero .ring .av,main#app .hero .ring .av3{width:190px!important;height:270px!important}main#app .hero .ring canvas{width:190px!important;height:268px!important}}
+main#app .hero{grid-template-rows:auto auto auto;row-gap:6px}
+main#app .hero .ring{grid-row:1/4;grid-column:1}
+main#app .hero .info{display:contents}
+main#app .hero .info>*{grid-column:2;min-width:0}
+main#app .hero .info>.duo,main#app .hero .info>.spl,main#app .hero .info>div:last-child{grid-column:1/-1}
+main#app .hero .meta{display:flex;flex-wrap:wrap}
+main#app .hero .duo{display:grid!important;grid-template-columns:1fr 1fr;font-size:11px;line-height:1.3}
+main#app .hero .duo>div{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;align-items:end}
+main#app .hero .duo .disp{font-size:18px!important;line-height:1}
+main#app .hero .duo *{font-size:11px}
+main#app .hero .duo>div{display:block;padding:6px 8px;background:#0000000a;border-radius:8px}
+main#app .hero .duo .rec{font-size:20px!important;line-height:1.05;font-family:Anton,sans-serif;color:var(--ink,#111)}
+main#app .hero .lv{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
+main#app .hero .lv .stars{font-size:12px;letter-spacing:-1px}
+main#app .rec{font-size:24px}
+/* logros compactos en dos columnas */
+main#app .achg{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+main#app .ach{padding:7px 8px;gap:6px;border-radius:10px;align-items:flex-start}
+main#app .ach .ai{font-size:16px;width:20px}
+main#app .ach .ab{min-width:0;font-size:11px;line-height:1.25}
+main#app .ach .ab b{font-size:12px;display:block}
+main#app .ach .ab span{display:block;font-size:10.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+main#app .ach .bar{height:4px;margin:3px 0}
+main#app .ach small,main#app .ach .ab>*:last-child{font-size:10px}
+main#app>h2{font-size:26px!important}
+/* ofertas de combate compactas */
+main#app>h2[style]{font-size:24px!important;line-height:1.05}
+main#app>p.note[style]{margin:0 0 8px!important}
+main#app .off header{padding:8px 12px}main#app .off header span{font-size:11px}main#app .off header b{font-size:17px}
+main#app .off .bd{padding:8px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px}
+main#app .off .bd>.vs,main#app .off .bd>.tale,main#app .off .bd>button{grid-column:1/-1}
+main#app .off .vs{gap:8px;margin:0}main#app .off .vs svg,main#app .off .vs img:not(.flg){max-height:46px;width:auto}
+main#app .off .vs b{font-size:14px}main#app .off .vs .note{font-size:11px;margin:0}
+main#app .tale{margin:2px 0}main#app .tale .taleh{padding:4px 8px;font-size:11px}main#app .tale .taleh span{font-size:10px;padding:1px 7px}
+main#app .tale td,main#app .tale th{padding:2px 8px!important;font-size:11px!important;line-height:1.25}
+main#app .off .row{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:4px 6px;background:#0000000a;border-radius:8px;font-size:10.5px}
+main#app .off .row b{font-size:13px}
+main#app .off .bd>button{min-height:36px;margin-top:2px}
+/* inicio compacto */
+@media (max-width:760px){
+main#app .home{padding:14px!important}
+main#app .home .hlogo h1{font-size:34px}
+main#app .home .lead{font-size:13px;line-height:1.4;margin:8px 0 6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+main#app .home .verchip{font-size:11px;padding:4px 9px;min-height:0}
+main#app .home .hcards{transform:scale(.78);transform-origin:top center;margin-bottom:-70px}
+main#app .modesel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+main#app .modesel .mode{padding:12px!important;min-height:0}main#app .modesel .mode b{font-size:22px;line-height:1.05}
+main#app .modesel .mode span{font-size:11px;line-height:1.3;display:block;margin-top:4px}
+main#app .frbtn,main#app .tutbtn{padding:10px 12px!important;min-height:0}
+main#app .frbtn b,main#app .tutbtn b{font-size:16px}main#app .frbtn span,main#app .tutbtn span{font-size:11px}
+main#app .hextra{gap:8px}main#app .dchip{padding:6px 8px;min-height:0}main#app .dchip span{display:none}
+}
+/* ventanas (modales) compactas */
+@media (max-width:760px){
+#modal:not(.full){padding:8px}
+#modal:not(.full) .mbox{padding:14px;border-radius:12px;max-height:94vh;font-size:14px}
+#modal .mbox h2{font-size:22px;margin:0 0 6px;line-height:1.1}
+#modal .mbox h3{font-size:16px;margin:8px 0 4px}
+#modal .mbox p{margin:6px 0}#modal .mbox .note{font-size:12px;line-height:1.35}
+#modal .mbox button{min-height:36px}
+#modal .mbox .sel{gap:5px}#modal .mbox .sel button{min-height:30px;padding:4px 9px;font-size:12.5px}
+#modal .mbox .sw{gap:5px}#modal .mbox .sw button{width:30px;height:30px;min-height:0}
+#modal .mbox label{font-size:13px}#modal .mbox input,#modal .mbox select{min-height:36px;font-size:15px;padding:6px 10px}
+#modal .mbox .cust{gap:8px}#modal .mbox .cust p{margin:4px 0}
+#modal .mbox .aped .aprng{font-size:12px;min-height:0;margin:2px 0}
+#modal .mbox .apl{margin:8px 0 4px;font-size:13px}
+#modal .mbox .tale td,#modal .mbox .tale th{padding:2px 8px;font-size:11.5px}
+#modal .mbox .weigh .wf svg{max-height:70px}
+}
 </style>
 </head>
 <body>
@@ -2780,8 +2902,9 @@ async function bugSend(){const t=(document.getElementById('bugt')||{}).value||''
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
   if(g==='bug')bugOpen();else if(g==='bugsend')bugSend();else if(g==='bugcopy'){try{navigator.clipboard.writeText(window.__bugTxt||'');b.textContent='¡Copiado!'}catch(x){}}});
 
-const GAME_VER=40;
-const CHANGELOG=[[40,'4 dic 2026',['El árbitro se mueve por la jaula a su aire: rodea el combate a distancia, cambia de ángulo, no se pone delante de la cámara y nunca se mete entre los dos luchadores (solo entra para separar o parar el combate)','Defensa real: si un golpe se ve venir, el rival sube la guardia y lo bloquea. Cuanto más repites el mismo golpe o lanzas sin parar, más fácil es que te bloqueen','Ritmo: machacar botones ya no funciona. Encadenar golpes sin pausa te hace más lento, gasta más aire y te deja expuesto al contragolpe; golpear con buen ritmo hace más daño','Botones de puño, patada y bloqueo rediseñados, con un anillo que se pone verde cuando puedes volver a golpear y una barra de ritmo','La IA también defiende y ataca con las mismas reglas que tú']],
+const GAME_VER=41;
+const CHANGELOG=[[41,'4 dic 2026',['Interfaz más compacta en todo el juego: menos scroll y la misma información más resumida','Gimnasio: tu luchador al lado de sus datos, atributos en dos columnas y más pequeños, y el plan de la semana en cuadrícula','Combates, logros, inicio y ventanas con textos y tarjetas más cortos']],
+[40,'4 dic 2026',['El árbitro se mueve por la jaula a su aire: rodea el combate a distancia, cambia de ángulo, no se pone delante de la cámara y nunca se mete entre los dos luchadores (solo entra para separar o parar el combate)','Defensa real: si un golpe se ve venir, el rival sube la guardia y lo bloquea. Cuanto más repites el mismo golpe o lanzas sin parar, más fácil es que te bloqueen','Ritmo: machacar botones ya no funciona. Encadenar golpes sin pausa te hace más lento, gasta más aire y te deja expuesto al contragolpe; golpear con buen ritmo hace más daño','Botones de puño, patada y bloqueo rediseñados, con un anillo que se pone verde cuando puedes volver a golpear y una barra de ritmo','La IA también defiende y ataca con las mismas reglas que tú']],
 [39,'4 dic 2026',['Cuerpos de los luchadores rehechos con proporciones humanas reales: atléticos y en forma, sin hombros ni muslos ni gemelos exagerados','Público más realista','Se quita la voz del presentador: el combate suena solo con el público, los golpes y la música']],
 [38,'4 dic 2026',['Golpes y patadas con movimientos de captura reales (boxeadores y karatekas grabados): el jab, el directo, el gancho, las patadas altas, al cuerpo y frontales mueven todo el cuerpo como en un combate de verdad, con la cadera y los hombros girando','Creador de luchador: estampado del pantalón (franja, paneles, dos colores, llamas) con segundo color, color de vendas, color del protector bucal y cicatriz en la ceja','Nuevos tatuajes: antebrazo, espalda, pierna y costado','Durante el combate el luchador suda y se le enrojecen la cara y el pecho según el cansancio y los golpes','El comentarista ya puede usar frases grabadas con voz real cuando estén disponibles']],
 [37,'4 dic 2026',['Tu luchador aparece directamente en 3D, girando, en el creador y en su ficha (gimnasio y liga online); puedes girarlo con el dedo o el ratón. Adiós a la imagen pixelada de antes']],[36,'4 dic 2026',['Creador de luchador: al subir un atributo la pantalla ya no salta arriba del todo','Más variedad de caras: cada luchador tiene una forma de cara propia y un gesto de reposo (ceño, mirada, mandíbula) que lo hace reconocible','Mejor rendimiento en móviles: piel más ligera, sombras más pequeñas y resolución ajustada para que el combate vaya más fluido']],[35,'4 dic 2026',['Online: los amigos se guardan en las dos listas (si uno añade al otro, los dos se ven) y puedes invitar a un amigo desconectado a jugar o a tu liga','1 vs 1 en directo: tu luchador se mueve al instante en tu pantalla aunque haya retraso con el rival','Chat rápido del 1 vs 1: ya no tapa la pantalla; solo aparece al empezar cada asalto y al final, y se puede cerrar','Comentarista con voz masculina de narrador cuando el dispositivo la tiene, con más energía en los momentos fuertes']],[34,'3 dic 2026',['Esquina entre asaltos: tu entrenador te da un consejo y eliges táctica (Presión, Contragolpe o Recuperar)','Tarjetas de los tres jueces cuando la pelea llega a decisión (unánime, dividida o mayoritaria)','Cámara lenta en knockdowns y patadas altas, y botón 📸 para hacer una foto del combate y compartirla','Golpes nuevos: patada frontal a la cara y teep al cuerpo','Promotoras: firma 12 semanas con Titan Fight League, Apex Combat o Iron Circle, cada una con su ventaja','Campamento de pelea: preparación especial para llegar más fuerte a la siguiente pelea','Retirada con honores y Salón de la Fama en la pestaña Logros','Online: apuestas amistosas con fichas en los 1 vs 1 y torneo automático cada sábado en las ligas']],[33,'3 dic 2026',['Carrera más equilibrada: el cansancio solo penaliza si es alto, las derrotas hunden menos la moral y los prospectos son más justos (simulado con cientos de semanas de carrera)','Rivales con historia: historial entre vosotros en el cara a cara, revanchas, rachas de victorias con bonus de taquilla y apodos que te ganas en el octágono','Más vida en el combate: el árbitro separa en el clinch, nuevas frases del comentarista, aviso de los últimos 30 segundos, cojera por patadas bajas y cortes que crecen con los codazos','Misiones diarias (3 cada día), calendario de racha con cofre sorpresa el día 7 y 5 logros nuevos','Corregido un error que a veces saltaba al crear tu luchador']],[32,'3 dic 2026',['Dos escenarios nuevos: Noche de Gala (estadio con luces azules) y Azotea Nocturna (tejado con neón)','Tutorial más corto: menos repeticiones por paso, transiciones más rápidas y botón «Saltar paso»','Preparada la versión web propia de Strikora, para jugar sin cuenta de Claude']],[31,'3 dic 2026',['Contador mundial de jugadores en línea en tiempo real, en el inicio y en el modo online','Pesaje oficial antes de cada combate de carrera, con corte de peso suave o agresivo (más potencia, menos energía y riesgo de no dar el peso)','Modo rendimiento: si el móvil va lento, el juego baja la calidad solo. También puedes elegir la calidad en ⚙','Guardado en la nube de la carrera (botón ☁): no pierdes tu partida al cambiar de móvil','Codazos y rodilla voladora que conectan con la articulación en la mandíbula y la barbilla, nuevo codo giratorio y patada giratoria al cuerpo','Sonido distinto según dónde entra el golpe: cara, cuerpo o pierna, y el público reacciona a codazos y patadas altas','Repaso de menús: estadísticas de las cartas del inicio, formulario del creador en móvil y pantalla online']],[30,'3 dic 2026',['Rivales justos: ya no te ofrecen peleas contra alguien muy superior a tu nivel','Ficha cara a cara antes de cada combate: altura, peso, alcance, récord, nivel y lo difícil que será','La IA no repite siempre el mismo golpe, aprieta si va perdiendo en el último asalto y se cansa de verdad','El cansancio se nota: golpes más lentos y alguno se queda corto con poca energía','Ajustes de control (botón ⚙ en el combate): tamaño y transparencia de los botones, modo zurdo y vibración','Botón «Reportar fallo» en el inicio para mandar errores con todo el detalle']],[29,'3 dic 2026',['La altura de cada luchador va según su categoría de peso: se acabaron los gigantes en peso medio','Los puntos de nivel se reparten solos según lo que más entrenas (golpeo, lucha, suelo, cardio…)','Durante la presentación nadie puede golpear: el combate empieza a la vez para los dos','Número de versión y lista de novedades']],
