@@ -660,6 +660,20 @@ main#app .off .vs img.av3p,main#app .off .vs span.av3p{max-height:78px!important
 .team .tm{border:1px solid #e3e4e8;border-radius:10px;padding:7px 9px;display:flex;flex-direction:column;gap:2px;font-size:11px}
 .team .tm.on{border-color:#2f9a55;background:#2f9a5510}
 .team .tm b{font-size:12.5px}.team .tm em{font-style:normal;color:#555}.team .tm>div{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.fc .art{overflow:hidden}.fc .art img.av3p.bust,.fc .art span.av3p.bust{max-width:none;width:100%;height:100%;object-fit:cover;object-position:50% 30%;aspect-ratio:auto;filter:drop-shadow(0 6px 10px #0006);-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+@media (max-width:520px){#fxCtl .fxstrip{flex-wrap:wrap;gap:4px;justify-content:flex-start}#fxCtl .fxstrip .ghost.sm{padding:4px 8px;min-height:30px;font-size:12px}#fxCtl .fxstrip .fxdist.mini{flex:1 1 100%}}
+/* rankings sin desbordar en móvil */
+main#app .filters{display:flex;gap:5px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+main#app .filters button{flex:none;min-height:32px;padding:4px 11px;font-size:13px}
+main#app .scroll{overflow-x:auto;max-width:100%}
+@media (max-width:620px){
+main#app .rkt{font-size:12px;width:100%}main#app .rkt th,main#app .rkt td{padding:5px 4px!important}
+main#app .rkt td:nth-child(3){font-size:0;width:22px}main#app .rkt td:nth-child(3) img{width:18px;height:auto;margin:0}
+main#app .rkt th:nth-child(3){font-size:0;width:22px}
+main#app .rkt th:nth-child(6),main#app .rkt td:nth-child(6){display:none}
+main#app .rkt td.pos{font-size:15px}main#app .rkt .badge{font-size:9px;padding:1px 5px}
+}
+html,body{overflow-x:hidden;max-width:100vw}
 </style>
 </head>
 <body>
@@ -2295,7 +2309,7 @@ function mhBuild(f,j,ctx){const MH=FX3.MH;if(!MH)return false;const T=THREE,{fem
     const hv=t==='mohawk'?.035:vol,hcD=hairC.clone().multiplyScalar(.85);
     if(hv>.001&&hs.length){const hG=mhShell(MH,P,Nrm,hs,v=>{const y=P[v*3+1],top=mhSm(E.y,E.y+.1,y);const n=Math.sin(P[v*3]*170)*Math.sin(P[v*3+2]*160+y*90);return (hv*(.55+.45*top)+(t==='curly'||t==='afro'||t==='dreads'?n*hv*.18:0))*mhSm(.2,.95,scalpW(v))},v=>Math.sin(P[v*3]*400+P[v*3+1]*300)>.3?hairC:hcD,null,null,v=>mhSm(.35,.9,scalpW(v)));
       const hM=new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,transparent:true,roughness:.85,skinning:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});hM.userData.lin=1;hM.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOP=position;');
-      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;').replace('#include <color_fragment>','#include <color_fragment>\n{vec3 p=vOP*'+(t==='afro'||t==='curly'||t==='dreads'?'900.':'1500.')+';float s=sin(p.x*1.3+sin(p.y*.7)*2.)*sin(p.z*1.1+p.y*.4)*.5+.5;float s2=sin(p.y*2.3+p.x)*.5+.5;diffuseColor.rgb*=.62+.5*s*s2;}')};hM.customProgramCacheKey=()=>'mhhair'+t;const hm=new T.SkinnedMesh(hG,hM);hm.castShadow=true;hm.frustumCulled=false;mg.add(hm);extra.push(hm)}}
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;').replace('#include <color_fragment>','#include <color_fragment>\n{vec3 p=vOP*'+(t==='afro'||t==='curly'||t==='dreads'?'900.':'1500.')+';float s=sin(p.x*1.3+sin(p.y*.7)*2.)*sin(p.z*1.1+p.y*.4)*.5+.5;float s2=sin(p.y*2.3+p.x)*.5+.5;float an=atan(vOP.x,vOP.z+.02);float st=.5+.5*sin(an*260.+vOP.y*520.+sin(an*31.)*3.);float st2=.5+.5*sin(an*610.-vOP.y*300.);diffuseColor.rgb*=(.6+.5*s*s2)*(.78+.3*st*st2)*(1.+.18*smoothstep(.75,1.,st));}')};hM.customProgramCacheKey=()=>'mhhair'+t;const hm=new T.SkinnedMesh(hG,hM);hm.castShadow=true;hm.frustumCulled=false;mg.add(hm);extra.push(hm)}}
   if(beard==='beardMajestic'){const bs=[];for(let k=0;k<MH.groups[0][2];k++){const a=MH.tri[k*3],b=MH.tri[k*3+1],c=MH.tri[k*3+2];if(beardW(a)>.6&&beardW(b)>.6&&beardW(c)>.6)bs.push(a,b,c)}
     if(bs.length){const bv=.009;const bG=mhShell(MH,P,Nrm,bs,v=>bv*mhSm(mouthY+.01,mouthY-.03,P[v*3+1])+.0015,v=>Math.sin(P[v*3]*500+P[v*3+1]*700)>0?hairC:hairC.clone().multiplyScalar(.8));const bM=new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.9,skinning:true});bM.userData.lin=1;
       const bm=new T.SkinnedMesh(bG,bM);bm.frustumCulled=false;mg.add(bm);extra.push(bm)}}
@@ -2464,12 +2478,12 @@ FX3.spTex=function(i){FX3._spt=FX3._spt||{};const k=i%FX3.SPONS.length;if(FX3._s
   g.fillStyle=bg;g.fillRect(0,0,512,64);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font='900 40px Anton, Impact, sans-serif';const w=g.measureText(n).width;g.fillText(n,256-(s?40:0),34);
   if(s){g.font='600 16px system-ui';g.globalAlpha=.8;g.fillText(s.toUpperCase(),256+w/2+10,36)}const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;FX3._spt[k]=t;return t};
 FX3.scene=function(el,h,mk){
-  const M=MAPS3[mk]||MAPS3.clasico,T=THREE,QL=(typeof CTLS!=='undefined'&&CTLS.q)||'auto',R=new T.WebGLRenderer({antialias:QL!=='baja',alpha:false,powerPreference:'high-performance'});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.setPixelRatio(QL==='baja'?Math.min(1,window.devicePixelRatio||1):Math.min(DEV.touch&&QL!=='alta'?1.5:2,window.devicePixelRatio||1));R.shadowMap.enabled=QL!=='baja';R.shadowMap.type=T.PCFSoftShadowMap;
+  const M=MAPS3[mk]||MAPS3.clasico,T=THREE,QL=(typeof CTLS!=='undefined'&&CTLS.q)||'auto',R=new T.WebGLRenderer({antialias:QL!=='baja',alpha:false,powerPreference:'high-performance'});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.setPixelRatio(FX3.prFor(QL,h));R.shadowMap.enabled=QL!=='baja';R.shadowMap.type=T.PCFSoftShadowMap;
   R.setSize(el.clientWidth||600,h);el.appendChild(R.domElement);
   const S=new T.Scene();S.background=new T.Color(M.bg);S.fog=new T.Fog(M.bg,M.fog[0],M.fog[1]);
   const cam=new T.PerspectiveCamera(38,(el.clientWidth||600)/h,.1,60),r=M.r,STD=(c,ro)=>new T.MeshStandardMaterial({color:c,roughness:ro==null?.6:ro});
   S.add(new T.HemisphereLight(M.hemi[0],M.hemi[1],.5));
-  const sp=new T.SpotLight(M.spot,1.1,24,.62,.5,1);sp.position.set(1.5,8,3);sp.castShadow=true;sp.shadow.mapSize.set(DEV.touch?512:1024,DEV.touch?512:1024);S.add(sp);S.add(sp.target);
+  const sp=new T.SpotLight(M.spot,1.1,24,.62,.5,1);sp.position.set(1.5,8,3);sp.castShadow=true;sp.shadow.mapSize.set(FX3.shQ(),FX3.shQ());S.add(sp);S.add(sp.target);
   const rim=new T.DirectionalLight(M.rim,.35);rim.position.set(-4,3,-4);S.add(rim);
   const apron=new T.Mesh(new T.CircleGeometry(r+9,48),STD(M.apron,.9));apron.rotation.x=-Math.PI/2;apron.position.y=-.12;apron.receiveShadow=true;S.add(apron);
   const floor=new T.Mesh(new T.CylinderGeometry(r,r,.12,8),STD(M.floor,.9));floor.rotation.y=Math.PI/8;floor.position.y=-.06;floor.receiveShadow=true;S.add(floor);
@@ -2536,6 +2550,9 @@ FX3.scene=function(el,h,mk){
   return {R,S,cam,sp,el,h,M,crowd,crowdUp,beams,QL,cp:new T.Vector3(0,1.5,4),cl:new T.Vector3(0,1,0)};
 };
 /* segundo nivel: aún más ligero para móviles muy justos */
+/* resolución: Ultra = Full HD o más (1080p+), Alta = pantalla nítida, Auto = según el dispositivo */
+FX3.prFor=function(QL,h){const dpr=window.devicePixelRatio||1;h=h||400;if(QL==='baja')return Math.min(1,dpr);if(QL==='ultra')return Math.max(1,Math.min(3,Math.max(dpr,1080/h)));if(QL==='alta')return Math.min(2.5,Math.max(dpr,720/h));return Math.min(DEV.touch?1.5:2,dpr)};
+FX3.shQ=function(){const q=(typeof CTLS!=='undefined'&&CTLS.q)||'auto';return q==='ultra'?2048:q==='alta'?1024:DEV.touch?512:1024};
 FX3.lowQ2=function(sc){if(sc.low>=2)return;sc.low=2;try{const w=sc.el.clientWidth||600;sc.R.setPixelRatio(.72);sc.R.setSize(w,sc.h);if(sc.crowd)sc.crowd.children.forEach(m=>{if(m.isInstancedMesh){m.count=Math.floor(m.count*.55)}});if(typeof fxLog==='function')fxLog('Modo rendimiento máximo: menos detalle para que el combate vaya fluido.')}catch(e){console.warn('lowQ2',e)}};
 FX3.lowQ=function(sc){if(sc.low>0)return;sc.low=1;try{const w=sc.el.clientWidth||600;sc.R.setPixelRatio(Math.min(1,window.devicePixelRatio||1));sc.R.setSize(w,sc.h);sc.R.shadowMap.enabled=false;sc.S.traverse(m=>{if(m.material)[].concat(m.material).forEach(x=>x.needsUpdate=true)});sc.crowdUp=null;if(sc.beams&&sc.beams.visible!=null)sc.beams.visible=false;if(typeof fxLog==='function')fxLog('Modo rendimiento activado: calidad gráfica reducida para que vaya más fluido.')}catch(e){console.warn('lowQ',e)}};
 FX3.lin=function(o){o.traverse(m=>{const ms=m.material?[].concat(m.material):[];ms.forEach(mt=>{if(mt.userData.lin)return;mt.userData.lin=1;mt.color&&mt.color.convertSRGBToLinear();mt.emissive&&mt.emissive.convertSRGBToLinear()});if(m.isInstancedMesh&&m.instanceColor&&!m.userData.lin){m.userData.lin=1;const a=m.instanceColor.array;for(let i=0;i<a.length;i++)a[i]=a[i]<=.04045?a[i]/12.92:Math.pow((a[i]+.055)/1.055,2.4);m.instanceColor.needsUpdate=true}});if(o.background&&o.background.isColor)o.background.convertSRGBToLinear();if(o.fog)o.fog.color.convertSRGBToLinear()};
@@ -2786,18 +2803,24 @@ AV=function(f){try{if(!f||typeof FX3==='undefined'||!FX3.ok()||FX3.noPort)return
   if(u)return `<img class="av3p" src="${u}" alt="" draggable="false">`;
   if(!PORTQ.some(q=>q.k===k))PORTQ.push({k,f:JSON.parse(JSON.stringify(f))});setTimeout(portRun,30);
   return `<span class="av3p ld" data-pk="${k}">${PORTSIL}</span>`}catch(e){return AV_PX(f)}};
+/* retrato de busto (cartas del menú principal) */
+const PORTRAIT_PX=PORTRAIT;
+PORTRAIT=function(f){try{if(!f||typeof FX3==='undefined'||!FX3.ok()||FX3.noPort)return PORTRAIT_PX(f);const k=portKey(f)+'b',u=PORT.get(k);
+  if(u)return `<img class="av3p bust" src="${u}" alt="" draggable="false">`;
+  if(!PORTQ.some(q=>q.k===k))PORTQ.unshift({k,m:'bust',f:JSON.parse(JSON.stringify(f))});setTimeout(portRun,30);
+  return `<span class="av3p bust ld" data-pk="${k}">${PORTSIL}</span>`}catch(e){return PORTRAIT_PX(f)}};
 function portRun(){if(PORTBUSY||!PORTQ.length)return;if(!FX3.MH&&FX3._mhP){PORTBUSY=true;FX3._mhP.then(()=>{PORTBUSY=false;setTimeout(portRun,20)});return}
   PORTBUSY=true;const job=PORTQ.shift();
-  const done=u=>{if(u){PORT.set(job.k,u);document.querySelectorAll('[data-pk="'+job.k+'"]').forEach(el=>{el.outerHTML=`<img class="av3p" src="${u}" alt="" draggable="false">`})}PORTBUSY=false;if(PORTQ.length)setTimeout(portRun,40)};
+  const done=u=>{if(u){PORT.set(job.k,u);document.querySelectorAll('[data-pk="'+job.k+'"]').forEach(el=>{el.outerHTML=`<img class="av3p${job.m==='bust'?' bust':''}" src="${u}" alt="" draggable="false">`})}PORTBUSY=false;if(PORTQ.length)setTimeout(portRun,40)};
   const go=()=>{try{const T=THREE;let V=PORTR;
-    if(!V){const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(216,264);R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
+    if(!V){const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(324,396);R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
       const S=new T.Scene();S.add(new T.HemisphereLight('#e6ecff','#2a1014',.85));const sp=new T.DirectionalLight('#ffffff',1.05);sp.position.set(1.4,3.2,3);S.add(sp);const rim=new T.DirectionalLight('#ff5a6a',.55);rim.position.set(-3,2,-2);S.add(rim);
       FX3.lin&&FX3.lin(S);S.traverse(o=>{if(o.isLight&&o.color)o.color.convertSRGBToLinear()});
-      const cam=new T.PerspectiveCamera(24,216/264,.1,30);V=PORTR={R,S,cam}}
+      const cam=new T.PerspectiveCamera(24,324/396,.1,30);V=PORTR={R,S,cam}}
     if(!document.querySelector('[data-pk="'+job.k+'"]')&&PORT.size>0){PORTBUSY=false;if(PORTQ.length)setTimeout(portRun,10);return}
     const F=FX3.fighter({S:V.S},job.f,0,1);F.rt.yaw=.42;F.j.root.rotation.y=.42;for(let i=0;i<24;i++){fx3Step(F,.05);fx3Plant(F)}
     F.j.root.updateMatrixWorld(true);const h=F.j.a.head?F.j.a.head.getWorldPosition(new T.Vector3()):new T.Vector3(0,1.65,0);
-    V.cam.position.set(.3,h.y-.05,1.75);V.cam.lookAt(0,h.y-.3,0);
+    if(job.m==='bust'){V.cam.position.set(.22,h.y-.02,1.25);V.cam.lookAt(0,h.y-.2,0)}else{V.cam.position.set(.3,h.y-.05,1.75);V.cam.lookAt(0,h.y-.3,0)}
     V.R.render(V.S,V.cam);const u=V.R.domElement.toDataURL('image/png');
     V.S.remove(F.j.root);F.j.root.traverse(o=>{if(o.geometry&&(o.isSkinnedMesh||o.userData.own))o.geometry.dispose()});V.R.renderLists&&V.R.renderLists.dispose();
     try{FX3.MHL&&FX3.MHL.delete(F.j)}catch(e){}
@@ -2807,6 +2830,9 @@ function portRun(){if(PORTBUSY||!PORTQ.length)return;if(!FX3.MH&&FX3._mhP){PORTB
 FX3.av3=function(el,f){if(!el||!f)return;if(!FX3.ok()){try{el.innerHTML=avatar(f)}catch(e){}return}
   const go=()=>{if(document.body.contains(el)){FX3.showIn(el,f);el.classList.add('on3')}};if(FX3.MH||!FX3._mhP)go();else FX3._mhP.then(()=>setTimeout(go,0))};
 /* ---------- móvil y PC: dispositivo, modos de control ---------- */
+/* el juego sigue siempre la orientación del móvil (sin bloquear en horizontal) */
+try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
+document.addEventListener('fullscreenchange',()=>{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}});
 const DEV={touch:!!((window.matchMedia&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window)),ctl:null};
 try{DEV.ctl=localStorage.getItem('octagono-ctl2')}catch(e){}
 if(!['simple','gest','pad','keys'].includes(DEV.ctl))DEV.ctl='simple';
@@ -2826,7 +2852,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   else if(g==='fxgclose')fxGuide(false);
   else if(g==='fxmode'){const L=FX.live;if(!L||L.mode!=='ctrl')return;const order=DEV.touch?['simple','gest','pad']:['simple','keys','pad','gest'];fxSetCtl(order[(order.indexOf(DEV.ctl)+1)%order.length]);L.P.mv=0;L.P.blk=false;L.render()}
   else if(g==='fxset'){const L=FX.live;if(L){L.padSet=L.padSet?0:1;L.render()}}
-  else if(g==='fxfull'){try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d);screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}});
+  else if(g==='fxfull'){try{const d=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else (d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(x){}}});
 function fxGuide(on){const L=FX.live;const r=G$('.fxring');if(!r)return;let g=G$('#fxGuide');
   if(!on){if(g)g.remove();if(L&&L.mode==='ctrl'&&L.pause>5000)L.pause=1200;return}
   if(L&&L.mode==='ctrl')L.pause=Math.max(L.pause,999999);
@@ -2987,7 +3013,7 @@ function ctlPanel(){const ch=(k,v,t)=>`<button class="dchip ${CTLS[k]===v?'on':'
   return `<div class="ctlbox"><h3>Ajustes de control</h3><p class="note">Tamaño de los botones</p><div class="dchips">${ch('sz',.85,'Pequeño')}${ch('sz',1,'Normal')}${ch('sz',1.15,'Grande')}${ch('sz',1.3,'Muy grande')}</div>
   <p class="note">Transparencia</p><div class="dchips">${ch('op',.94,'Sólidos')}${ch('op',.7,'Media')}${ch('op',.45,'Transparentes')}</div>
   <p class="note">Mano</p><div class="dchips">${ch('lefty',false,'Diestro: golpes a la derecha')}${ch('lefty',true,'Zurdo: golpes a la izquierda')}</div>
-  <p class="note">Calidad gráfica (se aplica en el siguiente combate)</p><div class="dchips">${ch('q','auto','Automática')}${ch('q','alta','Alta')}${ch('q','baja','Rendimiento')}</div>
+  <p class="note">Calidad gráfica (se aplica en el siguiente combate)</p><div class="dchips">${ch('q','auto','Automática')}${ch('q','ultra','Ultra (Full HD+)')}${ch('q','alta','Alta')}${ch('q','baja','Rendimiento')}</div>
   <p class="note">Vibración al golpear</p><div class="dchips">${ch('vib',true,'Activada')}${ch('vib',false,'Desactivada')}</div>
   <button class="red" data-g="ctlx" style="width:100%;margin-top:10px">Listo</button></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
@@ -3013,8 +3039,9 @@ async function bugSend(){const t=(document.getElementById('bugt')||{}).value||''
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
   if(g==='bug')bugOpen();else if(g==='bugsend')bugSend();else if(g==='bugcopy'){try{navigator.clipboard.writeText(window.__bugTxt||'');b.textContent='¡Copiado!'}catch(x){}}});
 
-const GAME_VER=42;
-const CHANGELOG=[[42,'4 dic 2026',['Adiós a los muñecos pixelados: rivales, pesaje, rueda de prensa y listas muestran retratos en 3D de cada luchador','Entrada al octágono con cara a cara: los dos luchadores frente a frente con el árbitro dando las últimas instrucciones','Pelea en el suelo más viva: pases de guardia y barridas con movimiento y forcejeo durante las sumisiones','Cortes y médico: si los codazos o rodillas abren la ceja, el árbitro para el combate y el médico decide si sigue','Resumen al acabar: golpes lanzados y conectados, precisión, bloqueos, derribos, control y quién ganó cada asalto','Sonido más contundente: golpes distintos en cara, cuerpo, piernas y bloqueos, y un público que sube con la emoción','Ranking mundial de jugadores online: gana duelos 1 vs 1 para subir puntos','Rueda de prensa antes de las peleas estelares y de título: responde con respeto, provoca o mantente frío; cambia tu moral, tu bolsa y la actitud del rival','Tu equipo: ficha entrenadores de boxeo, lucha, jiu-jitsu y preparación física para entrenar mejor','Calidad automática en dos niveles: si el móvil va justo durante el combate, el juego baja el detalle para ir fluido']],
+const GAME_VER=43;
+const CHANGELOG=[[43,'4 dic 2026',['El juego ya gira con el móvil: vertical u horizontal según lo pongas (la pantalla completa ya no lo bloquea en horizontal)','Menú principal con luchadores en 3D de verdad, distintos cada vez que entras','Nueva calidad gráfica Ultra (Full HD o más) en Ajustes de control, y retratos 3D más nítidos','Pelo con más detalle (mechones y brillo)','Arreglado: la tabla de rankings se salía de la pantalla en el móvil','Arreglado: en vertical los botones de abajo del combate se cortaban']],
+[42,'4 dic 2026',['Adiós a los muñecos pixelados: rivales, pesaje, rueda de prensa y listas muestran retratos en 3D de cada luchador','Entrada al octágono con cara a cara: los dos luchadores frente a frente con el árbitro dando las últimas instrucciones','Pelea en el suelo más viva: pases de guardia y barridas con movimiento y forcejeo durante las sumisiones','Cortes y médico: si los codazos o rodillas abren la ceja, el árbitro para el combate y el médico decide si sigue','Resumen al acabar: golpes lanzados y conectados, precisión, bloqueos, derribos, control y quién ganó cada asalto','Sonido más contundente: golpes distintos en cara, cuerpo, piernas y bloqueos, y un público que sube con la emoción','Ranking mundial de jugadores online: gana duelos 1 vs 1 para subir puntos','Rueda de prensa antes de las peleas estelares y de título: responde con respeto, provoca o mantente frío; cambia tu moral, tu bolsa y la actitud del rival','Tu equipo: ficha entrenadores de boxeo, lucha, jiu-jitsu y preparación física para entrenar mejor','Calidad automática en dos niveles: si el móvil va justo durante el combate, el juego baja el detalle para ir fluido']],
 [41,'4 dic 2026',['Interfaz más compacta en todo el juego: menos scroll y la misma información más resumida','Gimnasio: tu luchador al lado de sus datos, atributos en dos columnas y más pequeños, y el plan de la semana en cuadrícula','Combates, logros, inicio y ventanas con textos y tarjetas más cortos']],
 [40,'4 dic 2026',['El árbitro se mueve por la jaula a su aire: rodea el combate a distancia, cambia de ángulo, no se pone delante de la cámara y nunca se mete entre los dos luchadores (solo entra para separar o parar el combate)','Defensa real: si un golpe se ve venir, el rival sube la guardia y lo bloquea. Cuanto más repites el mismo golpe o lanzas sin parar, más fácil es que te bloqueen','Ritmo: machacar botones ya no funciona. Encadenar golpes sin pausa te hace más lento, gasta más aire y te deja expuesto al contragolpe; golpear con buen ritmo hace más daño','Botones de puño, patada y bloqueo rediseñados, con un anillo que se pone verde cuando puedes volver a golpear y una barra de ritmo','La IA también defiende y ataca con las mismas reglas que tú']],
 [39,'4 dic 2026',['Cuerpos de los luchadores rehechos con proporciones humanas reales: atléticos y en forma, sin hombros ni muslos ni gemelos exagerados','Público más realista','Se quita la voz del presentador: el combate suena solo con el público, los golpes y la música']],
@@ -3899,7 +3926,7 @@ document.addEventListener('click',e=>{if(MODE!=='career')return;
 document.addEventListener('keydown',e=>{if(MODE!=='career')return;if(TG&&(e.key===' '||e.key==='Enter')){e.preventDefault();tgHit();return}if(e.key==='Escape'&&!$('#modal').hidden&&!$('.res'))close()});
 mine().forEach(f=>{if(!f.offers||!f.offers.length||(!f.done&&!f._fair30)){f.offers=genOffers(f);f._fair30=1}});
 CAREER.render=render;CAREER.dbg={act,applyFight:(f,o,r)=>applyFight(f,o,r),S:()=>S,setS:x=>{S=x},render,achReady,sim:(a,b,p,r)=>sim(a,b,p,r),nextWeek:()=>nextWeek(),doTrain:(f,x)=>doTrain(f,x,1),TRAIN,ovr,pos,oppOf,save:()=>save()};CAREER.team=()=>mine().map(f=>({...f}));
-CAREER.homeCards=()=>{const by=n=>Object.values(S.pool).find(f=>f.name===n);const ch=w=>P(S.div[w][0]),a=ch('Ligero'),b=ch('Gallo (F)'),me0=act();
+CAREER.homeCards=()=>{const by=n=>Object.values(S.pool).find(f=>f.name===n);const dv=Object.keys(S.div).filter(w=>S.div[w]&&S.div[w].length).sort(()=>Math.random()-.5),ch=w=>w&&P(S.div[w][Math.floor(Math.random()*Math.min(3,S.div[w].length))]),a=ch(dv[0]),b=ch(dv[1]),me0=act();
   const mk={name:'Tu luchador',country:'España',weight:'Medio',style:'MMA completo',color:'#d7192d',skin:SK7[3],hair:3,beard:3,hc:HCOL[0],tat:3,face:1,eye:EYES[1],s:{str:78,pow:80,grp:74,sub:70,car:76,chin:79}};
   return [a&&CARD(a,a.s,ovr(a),posTxt(pos(a))+' · '+a.weight),(me0?CARD(me0,me0.s,ovr(me0),'Tú · '+posTxt(pos(me0))):CARD(mk,mk.s,76,'Crea el tuyo')),b&&CARD(b,b.s,ovr(b),posTxt(pos(b))+' · '+b.weight)].filter(Boolean).join('')};
 CAREER.summary=()=>S.mine.length?`Partida guardada · semana ${S.week} · ${esc(act()?act().name:'')} · ${usd(S.money)}`:'';
