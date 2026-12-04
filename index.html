@@ -465,6 +465,30 @@ label .flg{width:22px;height:16px;margin-left:6px}
 .av3load{display:grid;place-items:center;gap:8px;min-height:220px;color:#c8ccd6;font-size:12px}.av3load span{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff30;border-top-color:#d7192d;animation:av3s .8s linear infinite}@keyframes av3s{to{transform:rotate(360deg)}}
 .cfprev .av3load{color:#6b7080;min-height:240px}.cfprev .av3load span{border-color:#0000001f;border-top-color:#d7192d}
 .ring .av.av3{width:min(70%,240px);filter:none;touch-action:pan-y}.ring .av.av3 canvas{display:block;width:100%!important;height:auto!important;cursor:grab}
+
+/* Act. 40: botones de combate rediseñados */
+.fxov .sb{background-clip:padding-box;border:3px solid #ffffff2e;overflow:visible}
+.fxov .sb b{display:block;width:40px;height:40px;margin:0 auto -2px;font-size:0}
+.fxov .sb b svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 0 #0006)}
+.fxov .sb span{font-size:11px;letter-spacing:.06em;text-shadow:0 1px 0 #0008}
+.fxov .sb.pu{background:radial-gradient(circle at 32% 26%,#ff8a92,#d01828 55%,#7d0812)}
+.fxov .sb.pa{background:radial-gradient(circle at 32% 26%,#ffe08a,#e39a17 55%,#8a5306);color:#241603}
+.fxov .sb.blk{background:radial-gradient(circle at 32% 26%,#9cc8ff,#2a6fd6 55%,#0f3577)}
+.fxov .sb .rg{position:absolute;inset:-8px;border-radius:50%;pointer-events:none;
+ background:conic-gradient(var(--rgc,#7dff9a) calc(var(--rd,1)*360deg),#ffffff22 0);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));transition:opacity .2s}
+.fxov .sb.blk .rg{background:#9cc8ff55}
+.fxov.guard .sb.blk .rg{background:#bfe0ff;box-shadow:0 0 18px #6fb2ff}
+.fxov.guard .sb.blk{filter:brightness(1.15)}
+.fxov.rdy .sb.pu,.fxov.rdy .sb.pa{box-shadow:0 5px 0 #0009,0 0 0 2px #7dff9a55,0 8px 18px #0008}
+.fxov:not(.rdy) .sb.pu,.fxov:not(.rdy) .sb.pa{filter:saturate(.75) brightness(.86)}
+.fxov.hot{--rgc:#ffb02e}.fxov.hot .sb.pu,.fxov.hot .sb.pa{animation:sbhot .5s infinite alternate}
+.fxov.noair{--rgc:#ff4b4b}
+@keyframes sbhot{to{filter:saturate(.6) brightness(.8)}}
+.fxov .srit{align-self:flex-end;display:flex;align-items:center;gap:6px;pointer-events:none;margin-top:2px}
+.fxov .srit span{font:800 10px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#fff;text-shadow:0 1px 0 #000;opacity:.8}
+.fxov .srit i{width:90px;height:7px;border-radius:5px;background:#0008;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #fff3}
+.fxov .srit i::after{content:'';position:absolute;inset:0;width:calc(var(--bu,0)*100%);background:linear-gradient(90deg,#7dff9a,#ffd23e 60%,#ff4b4b);border-radius:5px;transition:width .15s}
 </style>
 </head>
 <body>
@@ -1434,14 +1458,19 @@ FX.control=function(A,B,o){
   L.render();
   const ok=(p,k)=>{const m=MV[k];if(!m)return false;if(L.pos!=='suelo')return m.k==='s'||m.k==='td';if(L.top===p)return ['gnp','gelb','pass','sub','up'].includes(k);return ['sweep','up','bsub'].includes(k)};
   const start=(p,k)=>{const now=Date.now(),m=MV[k];if(L.pause>0||L.sub||L.done||p.stun>now||!ok(p,k))return false;
-    if(p.act){if(p===P)p.buf={k,t:now};return false}
+    if(p.act){if(p===P&&p.act.ph==='r'&&p.act.until-now<260)p.buf={k,t:now};return false}
     if(p.sta<m.sta*1.2&&m.sta>3){if(p===P)fxLog('Sin aire: bloquea o aléjate para recuperar energía.');return false}
     if(m.k==='s'){if(now-p.lastEnd<520&&p.lastHit&&(p.lastK!==k||k==='jab'))p.combo=Math.min(5,p.combo+1);else p.combo=0;if(now-p.seqT>900)p.seq=[]}
     if(p===P&&m.k==='s'){for(const x in L.spam)L.spam[x]*=.8;L.spam[k]=(L.spam[k]||0)+1}
-    const slow=(p===E&&!L.remote?DF().slow:1)*(1+Math.max(0,45-p.sta)/45*.35);p.act={k,until:now+m.w*slow,ph:'w',id:++L.actId};p.lastK=k;p.sta-=m.sta*(p.tac==='pre'?1.2:1);p.mv=p===E?0:p.mv;
+    if(m.k==='s'){const el=(now-(p.bT||now))/1000;p.burst=Math.max(0,(p.burst||0)-el*.55)+1;p.bT=now;p.rep=(p.lastK===k&&now-p.lastEnd<1600)?(p.rep|0)+1:0}
+    const ov=m.k==='s'?Math.max(0,(p.burst||0)-3):0;if(p===P&&ov>0&&!(L.tut)&&now-(P._rT||0)>4000){P._rT=now;fxLog('🥵 Demasiados golpes seguidos: pierdes velocidad y aire. Marca el ritmo y defiende.')}
+    const slow=(p===E&&!L.remote?DF().slow:1)*(1+Math.max(0,45-p.sta)/45*.35)*(1+ov*.14);p.act={k,until:now+m.w*slow,ph:'w',id:++L.actId};p.lastK=k;p.sta-=m.sta*(p.tac==='pre'?1.2:1)*(1+ov*.35);
+    {const d=oth(p);if(m.k==='s'&&L.pos==='pie'&&!L.tut){const rg2=RNG[k],inr2=!rg2||L.dist<=rg2[1]+.05,dk=(d.s.str*.45+d.s.car*.3+d.s.chin*.25)/100;
+      const pg=Math.min(.75,.12+dk*.14+(p.rep|0)*.13+ov*.12+Math.max(0,(p.burst||0)-2)*.04+(p.sta<30?.08:0))*(d===E&&!L.remote?DF().def:1),rd=FXR(150,300);
+      if(inr2&&Math.random()<pg)setTimeout(()=>{if(L.done||!p.act||p.act.ph!=='w'||d.act||d.stun>Date.now()||d.blk)return;d.blk=true;d.blkT=Date.now()-260;d.auto=1;setBlk(d,true);setTimeout(()=>{if(d.auto){d.auto=0;d.blk=false;setBlk(d,false)}},480)},Math.min(rd,m.w*slow*.7))}}p.mv=p===E?0:p.mv;
     if(FX3.on)FX3.wind(idf(p),k,m.w*slow);else if(L.pos==='pie')fxHold(idf(p),m.fr);
     if(p===E){const t=G$('#fxTel');if(t){t.textContent='⚠ '+m.n.toUpperCase();t.className='fxtel on'}}
-    else{const rg=RNG[k],inr=!rg||L.dist<=rg[1]+.05,rd=FXR(140,380)*(1.25-E.s.car/250)*(DF().def<1?1.35:DF().def>1?.8:1),sk=(E.s.str*.45+E.s.car*.3+E.s.chin*.25)/100*DF().def*(1+Math.min(.32,Math.max(0,(L.spam[k]||0)-1.5)*.09));
+    else{const rg=RNG[k],inr=!rg||L.dist<=rg[1]+.05,rd=FXR(140,380)*(1.25-E.s.car/250)*(DF().def<1?1.35:DF().def>1?.8:1),sk=(E.s.str*.45+E.s.car*.3+E.s.chin*.25)/100*DF().def*(1+Math.min(.55,Math.max(0,(L.spam[k]||0)-1.5)*.12+(P.rep|0)*.12+Math.max(0,(P.burst||0)-3)*.1));
       if(inr&&!L.tut&&!L.remote)setTimeout(()=>{if(L.done||!P.act||E.act)return;const rr=Math.random();if(m.k==='td'){if(rr<sk*.75)E.sprawl=Date.now()+400}else if(m.k==='s'||m.k==='g'){if(m.k==='s'&&rr<sk*.38)E.dodge=Date.now()+300;else if(rr<sk*.9){E.blk=true;E.blkT=Date.now();setBlk(E,true);setTimeout(()=>{E.blk=false;setBlk(E,false)},520)}}},rd)}
     return true};
   const setBlk=(p,on)=>{if(on&&p===P&&L.pos==='pie'&&E.act&&E.act.ph==='w'&&MV[E.act.k].k==='td'&&P.cd<Date.now()){P.sprawl=Date.now()+420;P.cd=Date.now()+700;if(FX3.on&&FX3.F.fxA)fx3Play(FX3.F.fxA,R3.sprawl)}if(FX3.on&&FX3.F[idf(p)]&&L.pos==='pie'){const F=FX3.F[idf(p)];if(F.base==='guard'||F.base==='block')F.base=on?'block':'guard'}else if(!FX3.on&&L.pos==='pie'){if(on)fxHold(idf(p),PXF.BLOCK);else if(!p.act)fxIdle(idf(p))}};
@@ -1459,10 +1488,10 @@ FX.control=function(A,B,o){
       if(df.blk){if(now-df.blkT<200&&m.k==='s'&&m.kick&&m.tg==='body'&&!L.tut){at.stun=now+900;at.lastHit=false;at.combo=0;at.sta-=6;at.hp-=2;fxBig('¡PATADA ATRAPADA!');df.sig+=2;L.pos='suelo';L.top=df;L.lvl=0;df.blk=false;df.act=null;emit({...b,parry:1,catch:1});L.render();return}
         if(now-df.blkT<200&&m.k==='s'){at.stun=now+550;at.lastHit=false;at.combo=0;fxBig('¡PARADA!');if(df===P)P.cw=now+800;return emit({...b,parry:1})}
         if(m.tg==='leg'){at.legs+=4;at.lastHit=false;return emit({...b,blk:1})}
-        const d=m.dmg*.25;df.hp-=d*.5;df.sta-=2;at.sig+=.3;at.lastHit=false;at.combo=0;at.seq=[];if(df===E&&!L.remote&&!L.tut&&Math.random()<.45*DF().def){E.q=[FXP(['cross','hook','upper','jab'])];L.next=Math.min(L.next,now+160)}return emit({...b,blk:1})}
-      const rg=RNG[k],jam=rg&&L.dist<rg[0]?.55:1,ctr=!!df.act||(at===P&&P.cw>now);if(at===P&&P.cw>now)P.cw=0;
+        const d=m.dmg*.25;df.hp-=d*.5;df.sta-=2;at.sig+=.3;at.lastHit=false;at.combo=0;at.seq=[];at.open=now+380;if(df===P)P.cw=now+700;if(df.auto){df.auto=0;setTimeout(()=>{if(!df.auto){df.blk=false;setBlk(df,false)}},160)}if(df===E&&!L.remote&&!L.tut&&Math.random()<.45*DF().def){E.q=[FXP(['cross','hook','upper','jab'])];L.next=Math.min(L.next,now+160)}return emit({...b,blk:1})}
+      const rg=RNG[k],jam=rg&&L.dist<rg[0]?.55:1,ctr=!!df.act||(at===P&&P.cw>now)||(df.open>now);if(at===P&&P.cw>now)P.cw=0;
       const atk=(m.kick?at.s.str*.6+at.s.car*.2+at.s.pow*.2:at.s.str*.75+at.s.pow*.25)*at.m*(.6+at.sta/250),def=(df.s.str*.45+df.s.car*.3+df.s.chin*.25)*df.m;
-      let d=m.dmg*(.7+at.s.pow/160)*FXR(.8,1.2)*(1+(atk-def)/200)*jam*(1+.15*at.combo)*(ctr?(at.tac==='ctr'?1.45:1.3):1)*(at.tac==='pre'?1.06:1)*(df.tac==='rec'?.9:1);if(df===P&&!L.remote)d*=DF().dmg;
+      let d=m.dmg*(.7+at.s.pow/160)*FXR(.8,1.2)*Math.max(.55,1-(at.rep|0)*.12)*((at.burst||0)<=2.2?1.15:1)*(1+(atk-def)/200)*jam*(1+.15*at.combo)*(ctr?(at.tac==='ctr'?1.45:1.3):1)*(at.tac==='pre'?1.06:1)*(df.tac==='rec'?.9:1);if(df===P&&!L.remote)d*=DF().dmg;
       at.seq.push(k);at.seqT=now;if(at.seq.length>4)at.seq.shift();const nc=fxComboOf(at.seq);if(nc)d*=nc[2];const sgn=at.f&&FXSIG[at.f.style]===k;if(sgn){d*=1.3;if(at===P&&!nc)fxBig('¡GOLPE INSIGNIA!')}
       at.sig+=1+d/5;at.lastHit=true;interrupt();const cb=at.combo,x={...b,hit:1,ctr:ctr?1:0,combo:cb};if(nc)fxBig(nc[1]);else if(ctr&&at===P&&!df.act){fxBig('¡CONTRAATAQUE!');try{FX3.hs=Math.max(FX3.hs||0,.32)}catch(x){}}else if(cb>=1&&at===P)fxBig('COMBO x'+(cb+1));
       if(m.k==='s'&&d>7.5&&m.tg!=='leg'){df.stun=Math.max(df.stun,now+380+d*25);L.dist=Math.min(2.4,L.dist+.12+d*.012);if(df.act&&df.act.ph==='w'){df.act=null}df.q=[]}
@@ -1487,7 +1516,7 @@ FX.control=function(A,B,o){
     if(E.q.length&&L.pos==='pie'){if(now-E.lastEnd<70)return;const k=E.q.shift(),rg=RNG[k];if(!rg||L.dist<=rg[1]+.05){start(E,k);return}E.q=[]}
     if(L.pos!=='suelo'){const g=fxG(E.f),pref=E.hp<35&&P.hp>E.hp?1.95:g==='S'?(fxSty(E.f)==='Boxeo'?1.3:1.62):g==='W'||g==='B'?1.2:1.45;E.mv=Math.abs(L.dist-pref)>.18?(L.dist>pref?1:-1):0;if(Math.random()<.025)E.lat=Math.random()<.35?0:FXR(-1,1)}
     if(L.pos!=='suelo'&&E.sta<22&&E.hp>P.hp)E.mv=L.dist<2.1?1:0;
-    if(now<L.next)return;const pz=persOf(E.f),sc3=p=>p.sig+p.kd*6+p.td*2.5+p.ctrl/4,agg=(pz===2?.82:pz===3?1.12:1)*(P.hp<35?.8:1)*(E.hp<30&&E.hp<P.hp?.85:1)*(L.r===L.R&&sc3(E)<sc3(P)-3?.78:1)*(E.sta<30?1.25:1)*(P.tac==='ctr'?.85:1);L.next=now+FXR(600,1300)*(1.3-E.s.car/250)*DF().cad*agg;
+    if(now<L.next)return;const pz=persOf(E.f),sc3=p=>p.sig+p.kd*6+p.td*2.5+p.ctrl/4,agg=(pz===2?.82:pz===3?1.12:1)*(P.hp<35?.8:1)*(E.hp<30&&E.hp<P.hp?.85:1)*(L.r===L.R&&sc3(E)<sc3(P)-3?.78:1)*(E.sta<30?1.25:1)*(P.tac==='ctr'?.85:1)*(P.sta<25||P.open>now?.72:1);L.next=now+FXR(600,1300)*(1.3-E.s.car/250)*DF().cad*agg;
     const g=L.pos==='suelo';let k;
     if(!g){const w={...STY_MV[fxSty(E.f)]};for(const x in w){const rg=RNG[x];if(rg&&(L.dist>rg[1]||L.dist<rg[0]-.2))w[x]*=.03;if(E.sta<20&&MV[x].sta>5)w[x]*=.3}(E.hist||[]).forEach(h=>{if(w[h])w[h]*=.45});k=fxPick(w);E.hist=(E.hist||[]).concat(k).slice(-3);if(RNG[k]&&L.dist>RNG[k][1]&&Math.random()<.85)return;
       const pc=DF().def>1?.55:DF().def<1?.14:.34;if(Math.random()<pc){const opts=COMBOS3.filter(c=>c[0][0]===k&&c[0].length<=(DF().def>1?4:3));if(opts.length)E.q=FXP(opts)[0].slice(1)}}
@@ -1504,13 +1533,13 @@ FX.control=function(A,B,o){
       if(S.p<=0||now>S.until){L.sub=null;if(L.top===S.att)L.lvl=Math.max(0,L.lvl-1);emit({who:sd(S.att),mv:'sub',subn:S.name,x:1});L.render()}return}
     L.clock-=dt;if(L.clock<=0){fxRoundScore(L);L.r++;if(L.r>L.R){L.done=true;const J=fxCards(L),wj=J.filter(c=>c[0]>c[1]).length,lj=J.filter(c=>c[1]>c[0]).length,w=wj>lj||(wj===lj&&fxScore(P)>=fxScore(E));L.done=false;fxFinish({win:w,method:wj===3||lj===3?'Decisión unánime':(wj&&lj)?'Decisión dividida':'Decisión mayoritaria',rr:L.R,fin:false,cards:J,rs:L.rs},{a:{sig:Math.round(P.sig),td:P.td,kd:P.kd},b:{sig:Math.round(E.sig),td:E.td,kd:E.kd}});L.done=true;return}
       L.clock=RT;L.pos='pie';L.top=null;L.lvl=0;L.dist=1.6;L.pa={x:-.8,z:0};L.pb={x:.8,z:0};P.act=E.act=null;P.sta=Math.min(100,P.sta+40);E.sta=Math.min(100,E.sta+40);L.pause=2400;if(L.mode==='ctrl'&&!L.remote&&!L.tut){L.pause=1e9;setTimeout(()=>fxCorner(L),400)}emit({big:`ASALTO ${L.r}`});L.render()}
-    if(L.pos==='pie'&&!L.tut&&!L.remote){if(L.dist<.92){L.clT=(L.clT||0)+dt;if(L.clT>5.5){L.clT=0;L.dist=1.55;P.act=E.act=null;P.q=[];E.q=[];fxBig('¡BREAK!');emit({txt:'El árbitro separa a los luchadores.'});try{AUD.say('¡Break! ¡Separaos!',.05)}catch(x){}if(FX3.D){FX3.D.dist=Math.max(FX3.D.dist,1.3)}}}else L.clT=0}
+    if(L.pos==='pie'&&!L.tut&&!L.remote){if(L.dist<.92){L.clT=(L.clT||0)+dt;if(L.clT>5.5){L.clT=0;L.dist=1.55;P.act=E.act=null;P.q=[];E.q=[];fxBig('¡BREAK!');try{if(FX3.D)FX3.D.refBrk=1.6}catch(x){}emit({txt:'El árbitro separa a los luchadores.'});try{AUD.say('¡Break! ¡Separaos!',.05)}catch(x){}if(FX3.D){FX3.D.dist=Math.max(FX3.D.dist,1.3)}}}else L.clT=0}
     if(!L.tut&&L.clock<30&&L.clock+dt>=30){try{AUD.say('¡Quedan treinta segundos en el asalto!',.05)}catch(x){}fxLog('⏱️ Últimos 30 segundos del asalto.')}
     [P,E].forEach(p=>{if(!L.tut&&p.legs>45&&!p._limp){p._limp=1;fxLog(`🦵 ${FXE(p.f.name)} cojea: las patadas bajas le están pasando factura.`);try{AUD.say('¡Está cojeando! Esa pierna ya no aguanta.',.1)}catch(x){}}});
-    if(L.autoMv)L.autoMv();
+    if(L.autoMv)L.autoMv();try{fxBtnState(L)}catch(x){}
     if(L.pos==='suelo')L.top.ctrl+=dt;
     L.move(dt);
-    [P,E].forEach(p=>{const o2=oth(p);if(p.act&&now>=p.act.until){const m=MV[p.act.k];if(p.act.ph==='w'){const k=p.act.k;hitP(p,o2,m,k);if(L.done)return;if(p.act){p.act.ph='r';p.act.until=now+m.rc}if(p===E){const t=G$('#fxTel');if(t)t.className='fxtel'}}else{p.act=null;p.lastEnd=now;if(L.pos==='pie'&&!FX3.on)fxIdle(idf(p))}}
+    [P,E].forEach(p=>{const o2=oth(p);if(p.act&&now>=p.act.until){const m=MV[p.act.k];if(p.act.ph==='w'){const k=p.act.k;hitP(p,o2,m,k);if(L.done)return;if(p.act){p.act.ph='r';p.act.until=now+m.rc+(p.open>now?240:0)+Math.max(0,(p.burst||0)-3)*60}if(p===E){const t=G$('#fxTel');if(t)t.className='fxtel'}}else{p.act=null;p.lastEnd=now;if(L.pos==='pie'&&!FX3.on)fxIdle(idf(p))}}
       if(!p.act&&!p.blk)p.sta=Math.min(100,p.sta+7*dt);if(p.blk)p.sta=Math.max(0,p.sta-1.5*dt)});
     if(!P.act&&P.buf){const bf=P.buf;P.buf=null;if(now-bf.t<480)start(P,bf.k)}
     if(!FX3.on&&L.pos==='suelo'){fxPos(true,L.top===P);fxHold(L.top===P?'fxA':'fxB',PXF.TOP);fxHold(L.top===P?'fxB':'fxA',PXF.DOWN)}
@@ -2459,8 +2488,23 @@ FX3.mount=function(box,A,B,h){
       if(sc.crowdUp){FX3.hype=Math.max(0,(FX3.hype||0)-dt*.28);sc._cf=(sc._cf||0)+1;if(FX3.hype>.02||sc._cf%6===0)sc.crowdUp(tt,FX3.hype)}
       if(sc.beams)sc.beams.forEach((b,i)=>{b.material.opacity=.045+(FX3.shotQ&&FX3.shotQ.length?.05:0)+Math.min(.05,(FX3.hype||0)*.04)});
       if(D.ref){const R=D.ref,pa0=Fa.j.root.position,pb0=Fb.j.root.position,mx0=(pa0.x+pb0.x)/2,mz0=(pa0.z+pb0.z)/2,dd=FX3.dirAB(),ko=D.mode==='end';
-        const tx=ko?mx0+dd.z*1.0:mx0+dd.z*2.1,tz=ko?mz0-dd.x*1.0:mz0-dd.x*2.1;R.j.root.position.x+=(tx-R.j.root.position.x)*Math.min(1,dt*(ko?2.5:1.2));R.j.root.position.z+=(tz-R.j.root.position.z)*Math.min(1,dt*(ko?2.5:1.2));
-        R.j.root.rotation.y=Math.atan2(mx0-R.j.root.position.x,mz0-R.j.root.position.z);if(ko&&!R.koP){R.koP=1;fx3Play(R,[KE(REFKO,260,'out'),HOLD(REFKO,400),KE(REFKO2,250,'io')],{hold:true})}
+        /* árbitro: orbita alrededor del combate a distancia, nunca cruza entre los dos, evita tapar la cámara y no sale de la jaula */
+        if(!isFinite(R.j.root.position.x)||!isFinite(R.j.root.position.z))R.j.root.position.set(0,0,-2.2);
+        const rp=R.j.root.position,cr=((FX3.sc&&FX3.sc.M&&FX3.sc.M.r)||4.2)-.7,tm=performance.now()/1000,px=dd.z,pz=-dd.x;
+        const al=(rp.x-mx0)*dd.x+(rp.z-mz0)*dd.z,cq=(rp.x-mx0)*px+(rp.z-mz0)*pz;let ang=Math.atan2(cq,al),rad=Math.hypot(al,cq);
+        if(R.side==null)R.side=cq>=0?1:-1;
+        {const cp=FX3.sc&&FX3.sc.cam&&FX3.sc.cam.position;if(cp&&!ko){const cs=(cp.x-mx0)*px+(cp.z-mz0)*pz;if(Math.abs(cs)>1&&Math.sign(cs)===R.side){R.swT=(R.swT||0)+dt;if(R.swT>1.5){R.side=-R.side;R.swT=0}}else R.swT=0}}
+        R.wT=(R.wT||0)-dt;if(R.wT<=0){R.wT=2.5+Math.random()*3;R.wA=(Math.random()-.5)*.9;R.wD=1.85+Math.random()*.5}
+        const brk=(D.refBrk||0)>0;if(brk)D.refBrk-=dt;
+        const far=ko?1.05:brk?1.15:R.wD;
+        const want=R.side*(Math.PI/2)+(ko||brk?0:R.wA)*R.side;let da=want-ang;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+        if(Math.sign(da)!==0&&Math.abs(da)>Math.PI*.98)da=Math.abs(da)*(ang>=0?1:-1);
+        const keep=Math.max(far,Math.min(1.9,(+FX3.D.dist||1.4)*.5+1.05));
+        if(rad<keep-.05)rad=Math.min(keep,rad+dt*2.2);else rad+=Math.max(-dt*1.4,Math.min(dt*1.4,far-rad));
+        ang+=Math.max(-dt*1.6,Math.min(dt*1.6,da))*(rad<keep-.3?.3:1);
+        let tx=mx0+dd.x*Math.cos(ang)*rad+px*Math.sin(ang)*rad,tz=mz0+dd.z*Math.cos(ang)*rad+pz*Math.sin(ang)*rad;
+        {const l=Math.hypot(tx,tz);if(l>cr){tx*=cr/l;tz*=cr/l;if(Math.min(Math.hypot(tx-pa0.x,tz-pa0.z),Math.hypot(tx-pb0.x,tz-pb0.z))<1.0&&!ko)R.side=-R.side}}
+        R.rt={x:tx,z:tz,yaw:Math.atan2(mx0-rp.x,mz0-rp.z)};R.rk=ko||brk?6:4;if(ko&&!R.koP){R.koP=1;fx3Play(R,[KE(REFKO,260,'out'),HOLD(REFKO,400),KE(REFKO2,250,'io')],{hold:true})}
         fx3Step(R,dt);fx3Plant(R)}
       Fa.j.root.updateMatrixWorld(true);Fb.j.root.updateMatrixWorld(true);
       const order=[[Fa,Fb],[Fb,Fa]];
@@ -2578,7 +2622,7 @@ function fxCtlRender(L){
       <div class="bar ${mine?'':'b'}"><i id="fxSubB" style="width:${S.p}%"></i></div><div class="fxtrk"><i class="fxzone" id="fxZn" style="left:${S.z-S.zw/2}%;width:${S.zw}%"></i><b id="fxNd"></b></div></div>`;
     c.innerHTML=strip;return}
   if(mode==='simple'){const kb=!DEV.touch;
-    ov.innerHTML=`<div class="sp">${g?'<span></span>':`<div class="joyzone" id="fxJoy"><div class="joyb" id="fxJoyB"><b></b><span>Mover</span></div>${kb?'<u class="joyk">WASD / flechas</u>':''}</div>`}<div class="sr3"><button class="sb blk" data-g="fxblk" aria-label="Bloqueo"><b>🛡</b><span>${g?'Cubrirse':'Bloqueo'}</span>${kb?'<u>Espacio</u>':''}</button><div class="sr"><button class="sb pu" data-g="fxs" data-v="p"><i></i><b>👊</b><span>${g?(top?'Golpes':'Levantarse'):'Puño'}</span>${kb?'<u>J</u>':''}</button><button class="sb pa" data-g="fxs" data-v="k"><i></i><b>${g?'⤴':'🦵'}</b><span>${g?(top?'Avanzar':'Barrida'):'Patada'}</span>${kb?'<u>K</u>':''}</button></div></div></div><div class="shint">${g?'Puño + patada a la vez: sumisión':'Muévete por el octágono · pulsa seguido para combos · puño + patada: derribo'}</div>`;
+    ov.innerHTML=`<div class="sp">${g?'<span></span>':`<div class="joyzone" id="fxJoy"><div class="joyb" id="fxJoyB"><b></b><span>Mover</span></div>${kb?'<u class="joyk">WASD / flechas</u>':''}</div>`}<div class="sr3"><button class="sb blk" data-g="fxblk" aria-label="Bloqueo"><em class="rg"></em><b>${SBI.blk}</b><span>${g?'Cubrirse':'Bloqueo'}</span>${kb?'<u>Espacio</u>':''}</button><div class="sr"><button class="sb pu" data-g="fxs" data-v="p"><em class="rg"></em><i></i><b>${SBI.pu}</b><span>${g?(top?'Golpes':'Levantarse'):'Puño'}</span>${kb?'<u>J</u>':''}</button><button class="sb pa" data-g="fxs" data-v="k"><em class="rg"></em><i></i><b>${g?SBI.up:SBI.pa}</b><span>${g?(top?'Avanzar':'Barrida'):'Patada'}</span>${kb?'<u>K</u>':''}</button></div></div><div class="srit" aria-hidden="true"><i></i><span>Ritmo</span></div></div><div class="shint">${g?'Puño + patada a la vez: sumisión':'Golpea cuando el anillo esté verde · machacar te cansa y el rival te bloquea · puño + patada: derribo'}</div>`;
     c.innerHTML=strip;if(!g)fxJoyInit(L,G$('#fxJoy'));return}
   if(mode==='pad'){
     const btn=(k,cls)=>`<button class="pb ${cls||''}" data-g="fxmv" data-v="${k}"><span>${PADN[k]}</span></button>`;
@@ -2636,6 +2680,15 @@ document.addEventListener('pointerdown',e=>{const L=FX.live;if(!L||L.mode!=='ctr
   if(b.dataset.g==='fxmash'){FX.mash();return}const v=b.dataset.v;if(v==='dodge'||v==='sprawl')FX.def(v);else L.start(L.P,v);b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')});
 
 /* ---------- modo sencillo: 3 botones (puño, patada, bloqueo) ---------- */
+const SBI={pu:'<svg viewBox="0 0 32 32"><path d="M8 13.5c0-3.6 2.6-6 6.2-6h4.6c3.6 0 6.2 2.5 6.2 6.1v3.6c0 3.5-2.6 6.3-6.1 6.3H13l-5-4.1z" fill="currentColor"/><rect x="8.5" y="22.5" width="10.5" height="4.5" rx="1.6" fill="currentColor" opacity=".72"/><path d="M13.5 12.2h7.4M13.5 15.8h7.4" stroke="#0005" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ pa:'<svg viewBox="0 0 32 32"><path d="M9.5 4.5l4.4 10.2-.7 6.8 9.6.4c1.8.1 3.4 1.5 3.4 3.4v.5H10.4c-1.4 0-2.4-1.2-2.2-2.6l.9-7.3L5.6 6.6z" fill="currentColor"/><path d="M4 21h3M3 16.5h3.5M5 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".6"/></svg>',
+ blk:'<svg viewBox="0 0 32 32"><path d="M16 3.5l10 3.6v7.3c0 6.4-4.3 11.4-10 14.1C10.3 25.8 6 20.8 6 14.4V7.1z" fill="currentColor"/><path d="M16 7.5v17.3" stroke="#0004" stroke-width="2"/></svg>',
+ up:'<svg viewBox="0 0 32 32"><path d="M16 5l9 10h-6v11h-6V15H7z" fill="currentColor"/></svg>'};
+/* indicador de listo/ritmo en los botones (se actualiza en el bucle del combate) */
+function fxBtnState(L){const ov=G$('#fxOv');if(!ov||!ov.classList.contains('simple'))return;const P=L.P,now=Date.now();let rd=1;
+  if(P.stun>now)rd=0;else if(P.act){const m=MV[P.act.k]||{w:300,rc:300};rd=P.act.ph==='w'?0:FXC(1-(P.act.until-now)/Math.max(1,m.rc),0,1)}
+  const bu=Math.max(0,(P.burst||0)-Math.max(0,(now-(P.bT||now))/1000*.55));ov.style.setProperty('--rd',rd.toFixed(2));ov.style.setProperty('--bu',FXC(bu/5,0,1).toFixed(2));
+  ov.classList.toggle('hot',bu>3);ov.classList.toggle('noair',P.sta<22);ov.classList.toggle('rdy',rd>=1);ov.classList.toggle('guard',!!P.blk)}
 function fxSimplePress(L,b){if(!L||L.mode!=='ctrl'||L.done)return;if(L.sub){FX.mash();return}
   const now=Date.now(),Q=L.sq||(L.sq={t:0,b:null,tm:null});
   if(Q.tm&&Q.b&&Q.b!==b&&now-Q.t<150){clearTimeout(Q.tm);Q.tm=null;Q.b=null;return fxSimpleDo(L,'both')}
@@ -2727,8 +2780,9 @@ async function bugSend(){const t=(document.getElementById('bugt')||{}).value||''
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
   if(g==='bug')bugOpen();else if(g==='bugsend')bugSend();else if(g==='bugcopy'){try{navigator.clipboard.writeText(window.__bugTxt||'');b.textContent='¡Copiado!'}catch(x){}}});
 
-const GAME_VER=39;
-const CHANGELOG=[[39,'4 dic 2026',['Cuerpos de los luchadores rehechos con proporciones humanas reales: atléticos y en forma, sin hombros ni muslos ni gemelos exagerados','Público más realista','Se quita la voz del presentador: el combate suena solo con el público, los golpes y la música']],
+const GAME_VER=40;
+const CHANGELOG=[[40,'4 dic 2026',['El árbitro se mueve por la jaula a su aire: rodea el combate a distancia, cambia de ángulo, no se pone delante de la cámara y nunca se mete entre los dos luchadores (solo entra para separar o parar el combate)','Defensa real: si un golpe se ve venir, el rival sube la guardia y lo bloquea. Cuanto más repites el mismo golpe o lanzas sin parar, más fácil es que te bloqueen','Ritmo: machacar botones ya no funciona. Encadenar golpes sin pausa te hace más lento, gasta más aire y te deja expuesto al contragolpe; golpear con buen ritmo hace más daño','Botones de puño, patada y bloqueo rediseñados, con un anillo que se pone verde cuando puedes volver a golpear y una barra de ritmo','La IA también defiende y ataca con las mismas reglas que tú']],
+[39,'4 dic 2026',['Cuerpos de los luchadores rehechos con proporciones humanas reales: atléticos y en forma, sin hombros ni muslos ni gemelos exagerados','Público más realista','Se quita la voz del presentador: el combate suena solo con el público, los golpes y la música']],
 [38,'4 dic 2026',['Golpes y patadas con movimientos de captura reales (boxeadores y karatekas grabados): el jab, el directo, el gancho, las patadas altas, al cuerpo y frontales mueven todo el cuerpo como en un combate de verdad, con la cadera y los hombros girando','Creador de luchador: estampado del pantalón (franja, paneles, dos colores, llamas) con segundo color, color de vendas, color del protector bucal y cicatriz en la ceja','Nuevos tatuajes: antebrazo, espalda, pierna y costado','Durante el combate el luchador suda y se le enrojecen la cara y el pecho según el cansancio y los golpes','El comentarista ya puede usar frases grabadas con voz real cuando estén disponibles']],
 [37,'4 dic 2026',['Tu luchador aparece directamente en 3D, girando, en el creador y en su ficha (gimnasio y liga online); puedes girarlo con el dedo o el ratón. Adiós a la imagen pixelada de antes']],[36,'4 dic 2026',['Creador de luchador: al subir un atributo la pantalla ya no salta arriba del todo','Más variedad de caras: cada luchador tiene una forma de cara propia y un gesto de reposo (ceño, mirada, mandíbula) que lo hace reconocible','Mejor rendimiento en móviles: piel más ligera, sombras más pequeñas y resolución ajustada para que el combate vaya más fluido']],[35,'4 dic 2026',['Online: los amigos se guardan en las dos listas (si uno añade al otro, los dos se ven) y puedes invitar a un amigo desconectado a jugar o a tu liga','1 vs 1 en directo: tu luchador se mueve al instante en tu pantalla aunque haya retraso con el rival','Chat rápido del 1 vs 1: ya no tapa la pantalla; solo aparece al empezar cada asalto y al final, y se puede cerrar','Comentarista con voz masculina de narrador cuando el dispositivo la tiene, con más energía en los momentos fuertes']],[34,'3 dic 2026',['Esquina entre asaltos: tu entrenador te da un consejo y eliges táctica (Presión, Contragolpe o Recuperar)','Tarjetas de los tres jueces cuando la pelea llega a decisión (unánime, dividida o mayoritaria)','Cámara lenta en knockdowns y patadas altas, y botón 📸 para hacer una foto del combate y compartirla','Golpes nuevos: patada frontal a la cara y teep al cuerpo','Promotoras: firma 12 semanas con Titan Fight League, Apex Combat o Iron Circle, cada una con su ventaja','Campamento de pelea: preparación especial para llegar más fuerte a la siguiente pelea','Retirada con honores y Salón de la Fama en la pestaña Logros','Online: apuestas amistosas con fichas en los 1 vs 1 y torneo automático cada sábado en las ligas']],[33,'3 dic 2026',['Carrera más equilibrada: el cansancio solo penaliza si es alto, las derrotas hunden menos la moral y los prospectos son más justos (simulado con cientos de semanas de carrera)','Rivales con historia: historial entre vosotros en el cara a cara, revanchas, rachas de victorias con bonus de taquilla y apodos que te ganas en el octágono','Más vida en el combate: el árbitro separa en el clinch, nuevas frases del comentarista, aviso de los últimos 30 segundos, cojera por patadas bajas y cortes que crecen con los codazos','Misiones diarias (3 cada día), calendario de racha con cofre sorpresa el día 7 y 5 logros nuevos','Corregido un error que a veces saltaba al crear tu luchador']],[32,'3 dic 2026',['Dos escenarios nuevos: Noche de Gala (estadio con luces azules) y Azotea Nocturna (tejado con neón)','Tutorial más corto: menos repeticiones por paso, transiciones más rápidas y botón «Saltar paso»','Preparada la versión web propia de Strikora, para jugar sin cuenta de Claude']],[31,'3 dic 2026',['Contador mundial de jugadores en línea en tiempo real, en el inicio y en el modo online','Pesaje oficial antes de cada combate de carrera, con corte de peso suave o agresivo (más potencia, menos energía y riesgo de no dar el peso)','Modo rendimiento: si el móvil va lento, el juego baja la calidad solo. También puedes elegir la calidad en ⚙','Guardado en la nube de la carrera (botón ☁): no pierdes tu partida al cambiar de móvil','Codazos y rodilla voladora que conectan con la articulación en la mandíbula y la barbilla, nuevo codo giratorio y patada giratoria al cuerpo','Sonido distinto según dónde entra el golpe: cara, cuerpo o pierna, y el público reacciona a codazos y patadas altas','Repaso de menús: estadísticas de las cartas del inicio, formulario del creador en móvil y pantalla online']],[30,'3 dic 2026',['Rivales justos: ya no te ofrecen peleas contra alguien muy superior a tu nivel','Ficha cara a cara antes de cada combate: altura, peso, alcance, récord, nivel y lo difícil que será','La IA no repite siempre el mismo golpe, aprieta si va perdiendo en el último asalto y se cansa de verdad','El cansancio se nota: golpes más lentos y alguno se queda corto con poca energía','Ajustes de control (botón ⚙ en el combate): tamaño y transparencia de los botones, modo zurdo y vibración','Botón «Reportar fallo» en el inicio para mandar errores con todo el detalle']],[29,'3 dic 2026',['La altura de cada luchador va según su categoría de peso: se acabaron los gigantes en peso medio','Los puntos de nivel se reparten solos según lo que más entrenas (golpeo, lucha, suelo, cardio…)','Durante la presentación nadie puede golpear: el combate empieza a la vez para los dos','Número de versión y lista de novedades']],
  [28,'3 dic 2026',['Temporadas por divisiones de Bronce a Profesional, en la carrera y online','Contraataques con cámara lenta y esquiva perfecta','Patada atrapada: bloquea a tiempo una patada al cuerpo y tira al rival','Rodilla voladora, entrada caminando con música y repetición del KO en tres planos','Chat rápido en el 1 vs 1 y más variedad de caras']],
